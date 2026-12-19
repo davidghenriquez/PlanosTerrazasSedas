@@ -54,6 +54,22 @@ input[type=range]{width:120px;accent-color:var(--olive)}
 .nav{position:absolute;top:10px;right:12px;flex-direction:column;opacity:.85}.nav:hover{opacity:1}
 .pad{display:grid;grid-template-columns:repeat(3,40px);gap:2px}.pad button{padding:0;min-height:34px;font-size:12px}.pad [data-m=f]{grid-area:1/2}.pad [data-m=l]{grid-area:2/1}.pad [data-m=b]{grid-area:2/2}.pad [data-m=r]{grid-area:2/3}
 .kl{font-size:13px;color:var(--mute);padding:0 4px 0 8px}
+@media (max-width:700px){
+  header{padding:8px 12px;gap:6px 12px;align-items:center}
+  h1{font-size:20px;width:100%}
+  .pick{flex:1 1 180px}.pick span{display:none}.pick select{min-height:36px;font-size:15px;width:100%}
+  .facts{gap:2px 14px;font-size:11px}.facts strong{font-size:15px}
+  .lg{display:none}
+  .bar{left:0;right:0;bottom:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));pointer-events:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+  .bar::-webkit-scrollbar{display:none}
+  .bar .grp{flex:none;flex-wrap:nowrap;padding:4px;gap:4px}
+  .bar button{min-height:38px;padding:0 10px;font-size:13px;white-space:nowrap}
+  label.sl{white-space:nowrap}input[type=range]{width:90px}
+  .nav{top:8px;right:8px;padding:4px;gap:2px}
+  .nav #bMode{min-height:30px;font-size:12px;padding:0 8px}
+  .pad{grid-template-columns:repeat(3,30px)}.pad button{min-height:28px}
+  .lb{font-size:11px;padding:1px 6px}
+}
 </style>
 <main>
   <div id="view"></div>
@@ -70,8 +86,8 @@ input[type=range]{width:120px;accent-color:var(--olive)}
     <div class="grp" id="views">
       <button data-v="iso" aria-pressed="true">3D</button>
       <button data-v="top">Planta</button>
-      <button data-v="terr">Desde la terraza</button>
-      <button data-v="salon">Desde el salón</button>
+      <button data-v="terr"><span class="lg">Desde la </span>terraza</button>
+      <button data-v="salon"><span class="lg">Desde el </span>salón</button>
     </div>
     <div class="grp" id="kit">
       <span class="kl">Cocina</span>
@@ -79,7 +95,7 @@ input[type=range]{width:120px;accent-color:var(--olive)}
       <button data-k="a" aria-pressed="false">Abierta</button>
     </div>
     <div class="grp">
-      <button id="bFloor" aria-pressed="true">Plano en el suelo</button>
+      <button id="bFloor" aria-pressed="true">Plano<span class="lg"> en el suelo</span></button>
       <button id="bFurn" aria-pressed="true">Muebles</button>
       <button id="bLab" aria-pressed="true">Etiquetas</button>
       <label class="sl" for="hCut">Muros <input id="hCut" type="range" min="0.3" max="2.6" step="0.1" value="2.6"> <span id="hOut">2,6 m</span></label>

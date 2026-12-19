@@ -128,7 +128,7 @@ function load(key){
   U.furn(fg,variant);
   labels.innerHTML=U.rooms.map(r=>`<div class="lb${r[4]?' t':''}">${esc(r[0])}${r[1]?`<span>${esc(r[1])}</span>`:''}</div>`).join('');
   lbs=[...labels.children];
-  const D=Math.max(W,H);
+  const D=Math.max(W,H)*Math.max(1,1.1/cam.aspect);
   V={iso:[[CX-D*.36,D*.82,CZ+D*.78],[CX,0,CZ]],top:[[CX,D*1.25+3,CZ+0.01],[CX,0,CZ]],...U.views};
   cam.position.set(...V.iso[0]);ctl.target.set(...V.iso[1]);tw=null;
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='iso'));
