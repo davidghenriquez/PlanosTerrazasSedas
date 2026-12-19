@@ -108,7 +108,6 @@ function load(key){
   U=UNITS[key]||UNITS.p6a;W=U.W;H=U.H;CX=W/2;CZ=H/2;
   $('uTitle').textContent=U.title;
   $('facts').innerHTML=U.facts.map(f=>`<div><strong>${esc(f[0])}</strong>${esc(f[1])}</div>`).join('');
-  $('uNote').textContent=U.note;
   document.title='Modelo 3D '+U.title;
   slab.geometry.dispose();slab.geometry=new THREE.BoxGeometry(W+0.6,0.2,H+0.6);slab.position.set(CX,-0.101,CZ);
   plan.geometry.dispose();plan.geometry=new THREE.PlaneGeometry(W,H);plan.position.set(CX,0.002,CZ);

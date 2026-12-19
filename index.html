@@ -54,13 +54,11 @@ input[type=range]{width:120px;accent-color:var(--olive)}
 .nav{position:absolute;top:10px;right:12px;flex-direction:column;opacity:.85}.nav:hover{opacity:1}
 .pad{display:grid;grid-template-columns:repeat(3,40px);gap:2px}.pad button{padding:0;min-height:34px;font-size:12px}.pad [data-m=f]{grid-area:1/2}.pad [data-m=l]{grid-area:2/1}.pad [data-m=b]{grid-area:2/2}.pad [data-m=r]{grid-area:2/3}
 .kl{font-size:13px;color:var(--mute);padding:0 4px 0 8px}
-.note{position:absolute;top:10px;left:12px;font-size:13px;color:var(--mute);max-width:330px;pointer-events:none}
 </style>
 <main>
   <div id="view"></div>
   <div id="labels"></div>
   <div id="loading">Cargando modelo 3D…</div>
-  <p class="note"><span id="uNote"></span> Las medidas son orientativas.<br>Gira con clic izquierdo, desplázate con clic derecho, el botón Mover o las flechas / WASD, y acerca con la rueda.</p>
   <div class="grp nav" id="nav">
     <button id="bMode" aria-pressed="false" title="Arrastrar para desplazarte">Mover</button>
     <div class="pad">

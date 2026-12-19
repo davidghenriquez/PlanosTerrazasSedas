@@ -47,7 +47,6 @@ const UNITS={
 p6a:{
   label:'3 dormitorios · Portal 6, 3ºA',title:'P6 3ºA',tex:'img/p6-3a.jpg',W:15.3,H:8.1,kitchen:true,
   facts:[['80,59 m²','útiles interiores'],['9,83 m²','terraza'],['116,05 m²','construidos con ZZCC']],
-  note:'Levantado del plano comercial P6 plantas 1-4 piso A, con su escala gráfica.',
   segs:P6segs,robes:P6robes,floors:P6floors,rooms:P6rooms,
   views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[7.0,1.65,3.3],[1.0,1.1,1.6]]},
   furn(fg,variant){
@@ -129,7 +128,6 @@ put(fg,washer,1.68,6.0,-Math.PI/2);
 p5d:{
   label:'2 dormitorios · Portal 5, piso D (plantas 1-4)',title:'P5 D · 2 dormitorios',tex:'img/p5-d.jpg',W:12.98,H:9.774,kitchen:false,
   facts:[['64,07 m²','útiles interiores'],['4,94 m²','terraza'],['89,34 m²','construidos con ZZCC']],
-  note:'Levantado del plano comercial P5 plantas 1-4 piso D (web de la promoción), con su escala gráfica.',
   segs:[
  ['w',2.6,0.3,10.8,0.55],
  ['w',2.6,0.55,3.55,1.2],
@@ -217,9 +215,8 @@ p5d:{
 },
 
 d4:{
-  label:'4 dormitorios · dossier comercial (aprox.)',title:'4 dormitorios',tex:'img/4d.jpg',W:12.308,H:12.607,kitchen:false,
-  facts:[['4','dormitorios'],['2','baños'],['–','superficies no publicadas']],
-  note:'Aproximado: el único plano de 4 dormitorios es una miniatura del dossier sin escala; la escala está estimada comparándola con la vivienda de 3 dormitorios.',
+  label:'4 dormitorios',title:'4 dormitorios',tex:'img/4d.jpg',W:12.308,H:12.607,kitchen:false,
+  facts:[['4','dormitorios'],['2','baños']],
   segs:[
  ['w',0.35,0.0,2.25,0.2],
  ['w',0.35,0.2,0.5,0.9],
