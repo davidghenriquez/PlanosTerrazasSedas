@@ -1,0 +1,33 @@
+# Planos 3D · Terrazas de las Sedas (Alcalá de Henares)
+
+Visor 3D interactivo (three.js) de viviendas de la promoción Terrazas de las Sedas, levantadas a partir de los planos comerciales en 2D.
+
+Abre `index.html` desde un servidor web (por ejemplo, GitHub Pages o `python3 -m http.server`), porque las texturas de los planos se cargan desde `img/`.
+
+## Viviendas
+
+| Clave | Vivienda | Fuente |
+|---|---|---|
+| `p6a` | 3 dormitorios · Portal 6, 3ºA | Plano comercial P6 plantas 1-4 piso A (escala gráfica) |
+| `p5d` | 2 dormitorios · Portal 5, piso D (plantas 1-4) | Plano P5-1-4-D de la web de la promoción (escala gráfica) |
+| `d4` | 4 dormitorios | Miniatura del dossier comercial, sin escala: aproximado |
+
+Se puede abrir directamente una vivienda con `index.html#p5d`, `#d4` o `#p6a`.
+
+## Funciones
+
+- Desplegable para elegir vivienda.
+- Vistas 3D, planta, desde la terraza y desde el salón.
+- Cocina abierta o cerrada (solo en la de 3 dormitorios), con isla y taburetes.
+- Plano original en el suelo o acabados, muebles, etiquetas y altura de muros ajustable.
+- Desplazamiento con botón Mover, flechas o WASD.
+
+## Estructura
+
+- `index.html`: página y estilos.
+- `js/muebles.js`: materiales y biblioteca de muebles.
+- `js/viviendas.js`: muros, puertas, ventanas, armarios, estancias y muebles de cada vivienda.
+- `js/app.js`: motor del visor.
+- `img/`: planos 2D usados como textura del suelo.
+
+Medidas orientativas, no vinculantes, igual que los planos comerciales de los que salen.
