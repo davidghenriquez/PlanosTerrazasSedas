@@ -228,3 +228,7 @@ function outSofa(w,d,n){return g=>{const T='#9b7652',C='#ece6da',C2='#e2dacb';
 function outTable(w,d){return g=>{const T='#9b7652';B(g,-w/2,-d/2,w/2,d/2,.36,.4,T,.01);
   for(const sx of[-1,1])for(const sz of[-1,1])B(g,sx*(w/2-.05)-.025,sz*(d/2-.05)-.025,sx*(w/2-.05)+.025,sz*(d/2-.05)+.025,0,.36,T);
   Cy(g,-.2,0,.07,.4,.46,'#e8e2d6');Cy(g,.15,0,.05,.4,.62,'#d6d0c4',null,.03);Sp(g,.15,.68,0,.06,'#7b9467')}}
+
+/* Pino pequeño en maceta */
+function pine(h){return g=>{Cy(g,0,0,.17,0,.36,'#b8704a',{roughness:.9},.21);Cy(g,0,0,.18,.34,.36,'#4a3a2c');Cy(g,0,0,.03,.36,.5,'#6b4a2e');
+  const n=4;for(let i=0;i<n;i++){const y=.45+i*(h-.5)/n,r=.36*(1-i/(n+.6));const c=new THREE.Mesh(new THREE.ConeGeometry(r,(h-.45)/n*1.6,18),mat(i%2?'#3f6a45':'#355d3c',{roughness:.95}));c.position.y=y+(h-.45)/n*.8;c.castShadow=true;g.add(c)}}}
