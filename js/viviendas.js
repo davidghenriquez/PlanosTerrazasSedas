@@ -54,7 +54,7 @@ put(fg,rug(2.3,1.9,'#d9cfbd'),6.4,1.6);
 put(fg,lSofa(2.15,.92,.55),6.525,2.29,Math.PI).scale.x=-1;
 put(fg,coffee(.8,.5),6.0,1.45);
 put(fg,tvUnit(1.8),6.5,.48);
-put(fg,slatDivider(2.15,2.4),6.525,2.98);
+put(fg,slatDivider(2.15,2.4),6.525,2.79);
 put(fg,dining(.9,1.65),3.45,1.65);
 for(const z of[1.1,1.65,2.2]){put(fg,chair(WOOD,'#ece6da'),2.72,z,Math.PI/2);put(fg,chair(WOOD,'#ece6da'),4.18,z,-Math.PI/2)}
 put(fg,pendant(3.45,1.65,1.75),0,0);
