@@ -45,7 +45,7 @@ const P6rooms=[
 
 const UNITS={
 p6a:{
-  label:'3 dormitorios · Portal 6, 3ºA',title:'P6 3ºA',tex:'img/p6-3a.jpg',W:15.3,H:8.1,kitchen:true,
+  label:'3 dormitorios · Portal 6, 3ºA',env:()=>entornoP6(),title:'P6 3ºA',tex:'img/p6-3a.jpg',W:15.3,H:8.1,kitchen:true,
   facts:[['80,59 m²','útiles interiores'],['9,83 m²','terraza'],['116,05 m²','construidos con ZZCC']],
   segs:P6segs,robes:P6robes,floors:P6floors,rooms:P6rooms,
   views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[3.2,1.6,3.3],[6.6,0.8,0.9]],kitchenOpen:[[3.9,1.6,1.3],[4.6,0.9,6.0]],kitchenClosed:[[2.7,1.6,4.3],[5.6,1.0,6.0]]},

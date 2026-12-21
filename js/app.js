@@ -11,7 +11,7 @@ view.appendChild(R.domElement);
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(45,1,0.05,200);
 const ctl=new THREE.OrbitControls(cam,R.domElement);
-ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.keys={};ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=0.5;ctl.maxDistance=45;
+ctl.enableDamping=true;ctl.screenSpacePanning=false;ctl.keys={};ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=0.5;ctl.maxDistance=90;
 
 const hemi=new THREE.HemisphereLight(0xffffff,0xb8b2a4,0.75);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xfff3df,0.85);
@@ -135,7 +135,7 @@ function load(key){
   U.furn(fg,variant);
   labels.innerHTML=U.rooms.map(r=>`<div class="lb${r[4]?' t':''}">${esc(r[0])}${r[1]?`<span>${esc(r[1])}</span>`:''}</div>`).join('');
   lbs=[...labels.children];
-  fitCeil();fillRooms();placeLamps();
+  fitCeil();fillRooms();placeLamps();if(typeof setEnv==='function'&&typeof envOn!=='undefined')setEnv(envOn);
   const D=Math.max(W,H)*Math.max(1,1.1/cam.aspect);
   V={iso:[[CX-D*.36,D*.82,CZ+D*.78],[CX,0,CZ]],top:[[CX,D*1.25+3,CZ+0.01],[CX,0,CZ]],...U.views};
   cam.position.set(...V.iso[0]);ctl.target.set(...V.iso[1]);tw=null;
@@ -194,11 +194,15 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 /* ---------- Diseños, acabado realista, vista desde dentro y fotos ---------- */
-let wasPlan=true,inside=false,real=false,envTex=null,design={m:'blanco',e:'motiongrey'};
+let envOn=false,ENV=null,wasPlan=true,inside=false,real=false,envTex=null,design={m:'blanco',e:'motiongrey'};
 try{Object.assign(design,JSON.parse(localStorage.getItem('sedas-design')||'{}'))}catch(e){}
 const ceil=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({color:0xfbfaf7,roughness:.95,side:THREE.DoubleSide}));
 ceil.rotation.x=Math.PI/2;ceil.visible=false;ceil.castShadow=true;S.add(ceil);
 const lamps=new THREE.Group();S.add(lamps);
+const skyTex=canvasTex((x,S)=>{const gr=x.createLinearGradient(0,0,0,S);gr.addColorStop(0,'#9cc3e6');gr.addColorStop(.62,'#d8e6ef');gr.addColorStop(1,'#f4e3cc');x.fillStyle=gr;x.fillRect(0,0,S,S)},256);
+function setEnv(on){envOn=!!(on&&U.env);if(ENV){S.remove(ENV.g);S.remove(ENV.up);ENV.g.traverse(o=>o.geometry&&o.geometry.dispose());ENV.up.traverse(o=>o.geometry&&o.geometry.dispose());ENV=null}
+  if(envOn){ENV=U.env();S.add(ENV.g,ENV.up);ENV.up.visible=inside}
+  S.background=envOn?skyTex:null;$('bEnv').setAttribute('aria-pressed',envOn);$('bEnv').hidden=!U.env}
 function fitCeil(){ceil.geometry.dispose();ceil.geometry=new THREE.PlaneGeometry(W,H);ceil.position.set(CX,WH,CZ)}
 function placeLamps(){lamps.clear();if(!(real&&inside))return;
   U.rooms.filter(r=>r[1]).slice(0,8).forEach(r=>{const l=new THREE.PointLight(0xffe2b8,.32,6,2);l.position.set(r[2],2.35,r[3]);lamps.add(l)})}
@@ -224,7 +228,7 @@ function setInside(on,pose){
   inside=on;
   Object.assign(ctl,on?{minDistance:.01,maxDistance:.2,enableZoom:false,enablePan:false,rotateSpeed:-.35,maxPolarAngle:Math.PI*.9,minPolarAngle:Math.PI*.1}
     :{minDistance:.5,maxDistance:45,enableZoom:true,enablePan:true,rotateSpeed:1,maxPolarAngle:Math.PI*.495,minPolarAngle:0});
-  ceil.visible=on;
+  ceil.visible=on;if(ENV)ENV.up.visible=on;
   if(on){wasPlan=plan.visible;plan.visible=false;fl.visible=true}else{plan.visible=wasPlan;fl.visible=!wasPlan}
   $('bFloor').setAttribute('aria-pressed',plan.visible);
   if(on&&cut<WH){cut=WH;hCut.value=WH;hOut.textContent='2,6 m';build()}
@@ -248,6 +252,7 @@ $('disX').addEventListener('click',()=>{$('dis').hidden=true;$('bDis').setAttrib
 $('vIn').addEventListener('click',()=>setInside(true));
 $('vOut').addEventListener('click',()=>setInside(false));
 $('bReal').addEventListener('click',()=>setReal(!real));
+$('bEnv').addEventListener('click',()=>setEnv(!envOn));
 /* Fotos */
 const shots=[];
 const dName=()=>DESIGNS.mueble.find(d=>d.id===design.m).name+' + '+DESIGNS.encimera.find(d=>d.id===design.e).name;

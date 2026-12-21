@@ -232,3 +232,63 @@ function outTable(w,d){return g=>{const T='#9b7652';B(g,-w/2,-d/2,w/2,d/2,.36,.4
 /* Pino pequeño en maceta */
 function pine(h){return g=>{Cy(g,0,0,.17,0,.36,'#b8704a',{roughness:.9},.21);Cy(g,0,0,.18,.34,.36,'#4a3a2c');Cy(g,0,0,.03,.36,.5,'#6b4a2e');
   const n=4;for(let i=0;i<n;i++){const y=.45+i*(h-.5)/n,r=.36*(1-i/(n+.6));const c=new THREE.Mesh(new THREE.ConeGeometry(r,(h-.45)/n*1.6,18),mat(i%2?'#3f6a45':'#355d3c',{roughness:.95}));c.position.y=y+(h-.45)/n*.8;c.castShadow=true;g.add(c)}}}
+
+/* ---------- Entorno: conjunto residencial en U alrededor de la vivienda (volumetría aproximada) ---------- */
+const EM={wall:new THREE.MeshStandardMaterial({color:'#f3f1ec',roughness:.9}),slab:new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.8}),
+  glass:new THREE.MeshStandardMaterial({color:'#9fb4bd',roughness:.15,metalness:.2,transparent:true,opacity:.45}),win:new THREE.MeshStandardMaterial({color:'#3a4146',roughness:.25,metalness:.3}),
+  alu:new THREE.MeshStandardMaterial({color:'#4b4f53',roughness:.5}),pave:new THREE.MeshStandardMaterial({color:'#cfcbc3',roughness:1}),grass:new THREE.MeshStandardMaterial({color:'#7fa35c',roughness:1}),
+  turf:new THREE.MeshStandardMaterial({color:'#3f7d4f',roughness:1}),water:new THREE.MeshStandardMaterial({color:'#5fb6d8',roughness:.1,metalness:.1}),
+  road:new THREE.MeshStandardMaterial({color:'#6d6c6a',roughness:1}),field:new THREE.MeshStandardMaterial({color:'#9bb27a',roughness:1}),hedge:new THREE.MeshStandardMaterial({color:'#4f7a3c',roughness:1}),
+  net:new THREE.MeshStandardMaterial({color:'#c9d6d6',transparent:true,opacity:.18,depthWrite:false}),wood:new THREE.MeshStandardMaterial({color:'#a77b4f',roughness:.9})};
+function EB(g,x1,z1,x2,z2,y1,y2,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),m);b.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);g.add(b);return b}
+/* Ala de 5 plantas + ático. face: lado que da al patio ('-x','+z','-z'); a..b: tramo a lo largo de la fachada; n0..n1: fondo (n0 = línea de barandillas).
+   skip(f,s0,s1): tramos que no se dibujan (la propia vivienda) */
+function wing(g,face,a,b,n0,n1,G,skip){
+  const F=3,L=5,P=(s0,s1,m0,m1,y0,y1,mt)=>{   /* s: a lo largo, m: hacia dentro desde la barandilla */
+    const lo=Math.min(s0,s1),hi=Math.max(s0,s1);
+    if(face==='-x')return EB(g,n0+m0,lo,n0+m1,hi,y0,y1,mt);
+    if(face==='+z')return EB(g,lo,n0-m1,hi,n0-m0,y0,y1,mt);
+    return EB(g,lo,n0+m0,hi,n0+m1,y0,y1,mt)};
+  const D=Math.abs(n1-n0),cut=(f,s0,s1)=>skip?skip(f,s0,s1):[[s0,s1]];
+  for(let f=0;f<L;f++){const y=G+f*F;
+    for(const[s0,s1]of cut(f,a,b)){
+      P(s0,s1,2,D,y,y+F,EM.wall);
+      P(s0,s1,1.98,2.0,y+.15,y+2.6,EM.win);
+      for(let s=s0+2;s<s1-1;s+=4.2)P(s,s+.35,1.9,2.02,y+.15,y+2.9,EM.wall);
+      if(f>0){P(s0,s1,0,2,y-.15,y+.12,EM.slab);P(s0,s1,0,.04,y+.12,y+1.05,EM.glass);P(s0,s1,0,.06,y+1.0,y+1.06,EM.alu)}
+    }}
+  const yA=G+L*F;
+  for(const[s0,s1]of cut(L,a,b)){P(s0,s1,0,2,yA-.15,yA+.15,EM.slab);P(s0,s1,0,.04,yA+.15,yA+1.1,EM.glass)}
+  if(cut(L,a,b).length){
+    for(let s=a+3;s<b-8;s+=14){P(s,s+8,4.5,D-1,yA,yA+3,EM.wall);P(s,s+8,4.48,4.5,yA+.2,yA+2.6,EM.win)}
+    for(let s=a+5;s<b-2;s+=9)P(s,s+.8,D*.5,D*.5+.8,yA+3,yA+4.2,EM.wall)}
+}
+function entornoP6(){
+  const g=new THREE.Group(),up=new THREE.Group(),G=-9,top=G+15;
+  /* Ala del fondo (la mía): fachada al patio en x=0, fondo hasta x=15.3. Se recorta mi piso (planta 3, z 0..8.05) */
+  const mine=(f,s0,s1)=>f===3?[[s0,-0.05],[8.1,s1]]:[[s0,s1]];
+  wing(g,'-x',-23,52,0,15.3,G,(f,s0,s1)=>f>3?[]:mine(f,s0,s1));
+  wing(up,'-x',-23,52,0,15.3,G,(f,s0,s1)=>f<4?[]:[[s0,s1]]);
+  EB(up,0,0,2,8.05,2.95,3.12,EM.slab);
+  /* Ala derecha (perpendicular, muy cerca) y ala izquierda (lejos) */
+  wing(g,'+z',-50,-.5,-8,-23,G);
+  wing(g,'-z',-50,-.5,37,52,G);
+  /* Patio: losas, jardineras, pádel, parque infantil, piscina y edificios bajos */
+  EB(g,-64,-8,0,37,G-.2,G,EM.pave);
+  for(const[x1,z1,x2,z2]of[[-48,-8,-2,-6.8],[-48,35.8,-2,37],[-3.2,-6,-2,35]])EB(g,x1,z1,x2,z2,G,G+.6,EM.hedge);
+  EB(g,-32,8,-12,18,G,G+.03,EM.turf);
+  for(const[x1,z1,x2,z2]of[[-32,8,-12,8.1],[-32,17.9,-12,18],[-32,8,-31.9,18],[-12.1,8,-12,18]])EB(g,x1,z1,x2,z2,G,G+3,EM.net);
+  for(const[x,z]of[[-32,8],[-32,18],[-12,8],[-12,18],[-22,8],[-22,18]])EB(g,x-.05,z-.05,x+.05,z+.05,G,G+3,EM.alu);
+  EB(g,-22.05,8,-21.95,18,G,G+.9,EM.net);
+  EB(g,-12,0,-4,7,G,G+.03,EM.turf);EB(g,-9,2,-7,4,G,G+2.2,EM.wood);EB(g,-7,3,-5,3.4,G+.4,G+1.6,EM.wood);
+  EB(g,-52,19,-38,35,G,G+.03,EM.grass);EB(g,-50,22,-40,31,G+.03,G+.06,EM.water);
+  EB(g,-66,19,-54,40,G,G+4.5,EM.wall);EB(g,-62,-6,-52,6,G,G+4,EM.wall);
+  /* Árboles del patio */
+  for(const[x,z]of[[-4,-3],[-4,10],[-4,22],[-4,32],[-36,20],[-36,33],[-46,12]]){EB(g,x-.1,z-.1,x+.1,z+.1,G,G+2.2,EM.wood);
+    const c=new THREE.Mesh(new THREE.SphereGeometry(1.4,12,10),EM.hedge);c.position.set(x,G+3,z);g.add(c)}
+  /* Fuera del conjunto: calle arbolada y campo abierto */
+  EB(g,-80,-60,-66,90,G-.25,G-.05,EM.road);EB(g,-200,-200,-80,200,G-.3,G-.1,EM.field);EB(g,15.3,-200,200,200,G-.3,G-.1,EM.field);
+  EB(g,-80,-200,15.3,-60,G-.3,G-.1,EM.field);EB(g,-80,90,15.3,200,G-.3,G-.1,EM.field);
+  for(let z=-55;z<90;z+=9){const c=new THREE.Mesh(new THREE.SphereGeometry(2.2,10,8),EM.hedge);c.position.set(-70,G+4,z);g.add(c)}
+  return{g,up};
+}

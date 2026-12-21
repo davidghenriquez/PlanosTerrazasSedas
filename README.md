@@ -23,6 +23,7 @@ Se puede abrir directamente una vivienda con `index.html#p5d`, `#d4` o `#p6a`.
 - Desplazamiento con botón Mover, flechas o WASD.
 - Panel **Diseños**: las 3 opciones de mueble (Blanco, Roble Nudos Natural, Roble Nudos Tabaco) y las 3 de encimera Silestone (Gris Expo, Motion Grey, Blanco Maple) de Cocinas Antalia, con la encimera subiendo hasta los muebles altos.
 - Vista **Dentro** (a la altura de los ojos, con techo) y **acabado realista** (iluminación de estudio, reflejos y sombras suaves).
+- **Entorno del edificio** (P6 3ºA): volumetría aproximada del conjunto en U, con las otras alas, el patio, el pádel, la piscina y los edificios bajos, para ver las vistas reales desde la terraza.
 - **Hacer foto** de la vista actual y **fotos de las 9 combinaciones** de cocina. En `fotos/` están las de la cocina abierta del P6 3ºA.
 
 ## Estructura
