@@ -93,7 +93,7 @@ function build(){
 }
 
 let fg=new THREE.Group();S.add(fg);let kv={c:[],a:[]};
-function variant(v,fn){const g=new THREE.Group();fn(g);fg.add(g);kv[v].push(g);g.visible=v==='c'}
+function variant(v,fn){const g=new THREE.Group();fn(g);fg.add(g);kv[v].push(g);g.visible=(v==='a')===openK}
 function dispose(g){S.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
 
 /* Vistas */
@@ -131,8 +131,8 @@ function load(key){
   const R2=Math.max(W,H)/2+2;sun.position.set(CX-9,16,CZ+9);sun.target.position.set(CX,0,CZ);
   Object.assign(sun.shadow.camera,{left:-R2,right:R2,top:R2,bottom:-R2});sun.shadow.camera.updateProjectionMatrix();
   /* cocina abierta solo donde hay opción */
-  openK=false;$('kit').hidden=!U.kitchen;
-  document.querySelectorAll('#kit button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==='c'));
+  openK=!!U.kitchen;$('kit').hidden=!U.kitchen;
+  document.querySelectorAll('#kit button').forEach(x=>x.setAttribute('aria-pressed',(x.dataset.k==='a')===openK));
   build();
   const furnOn=fg.visible;dispose(fg);fg=new THREE.Group();fg.visible=furnOn;S.add(fg);kv={c:[],a:[]};
   U.furn(fg,variant);
