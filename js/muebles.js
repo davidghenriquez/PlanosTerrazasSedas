@@ -4,6 +4,7 @@ const M={
   glass:new THREE.MeshPhysicalMaterial({color:0xbfd8e2,transparent:true,opacity:.28,roughness:.05,depthWrite:false}),
   door:new THREE.MeshStandardMaterial({color:0xf7f6f2,roughness:.4}),
   slat:new THREE.MeshStandardMaterial({color:0x9b7652,roughness:.9}),
+  frost:new THREE.MeshStandardMaterial({color:0xeef2f3,roughness:.35,transparent:true,opacity:.82}),
   robe:new THREE.MeshStandardMaterial({color:0xf5f4f0,roughness:.45}),
   alu:new THREE.MeshStandardMaterial({color:0x4b4f53,roughness:.45,metalness:.35}),
   lac:new THREE.MeshStandardMaterial({color:0xf7f6f2,roughness:.4}),

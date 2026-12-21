@@ -31,7 +31,7 @@ let fl=new THREE.Group();S.add(fl);fl.visible=false;
 const loader=new THREE.TextureLoader(),texCache={};
 
 const parts={w:[[0,WH,'wall']],v:[[0,.95,'wall'],[.95,2.15,'glass'],[2.15,2.33,'alu'],[2.33,WH,'wall']],g:[[0,2.25,'glass'],[2.25,2.45,'alu'],[2.45,WH,'wall']],
-  d:[[2.1,WH,'wall']],e:[[0,2.1,'door'],[2.1,WH,'wall']],r:[[0,.25,'wall'],[.25,1.05,'glass']],c:[[0,1.8,'slat']],k:[[0,WH,'wall']]};
+  d:[[2.1,WH,'wall']],e:[[0,2.1,'door'],[2.1,WH,'wall']],r:[[0,.25,'wall'],[.25,1.05,'glass']],c:[[0,1.8,'slat']],f:[[0,2.25,'frost'],[2.25,2.3,'alu']],k:[[0,WH,'wall']]};
 let openK=false,cut=WH;
 /* Suelos con textura: tarima de roble y baldosa con junta */
 const floorWood=woodTex('#cfb28a','#a3845b','#e3cca8',31),tileCache={};
