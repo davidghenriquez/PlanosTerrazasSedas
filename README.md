@@ -22,6 +22,7 @@ Se puede abrir directamente una vivienda con `index.html#p5d`, `#d4` o `#p6a`.
 - Plano original en el suelo o acabados, muebles, etiquetas y altura de muros ajustable.
 - Desplazamiento con botón Mover, flechas o WASD.
 - Panel **Diseños**: las 3 opciones de mueble (Blanco, Roble Nudos Natural, Roble Nudos Tabaco) y las 3 de encimera Silestone (Gris Expo, Motion Grey, Blanco Maple) de Cocinas Antalia, con la encimera subiendo hasta los muebles altos.
+- Suelos de la promotora en Diseños: tarima Kaindl (Roble Evoke Coast, Córdoba Crema, Historic Artic), porcelánico de mejora Viggo (Roble, Arce) y suelo de cocina Rodano (Chalk, Dark Grey o igual que la casa).
 - Vista **Dentro** (a la altura de los ojos, con techo) y **acabado realista** (iluminación de estudio, reflejos y sombras suaves).
 - **Entorno del edificio** (P6 3ºA): volumetría aproximada del conjunto en U, con las otras alas, el patio, el pádel, la piscina y los edificios bajos, para ver las vistas reales desde la terraza.
 - Decoración del P6 3ºA inspirada en las imágenes de diseño: cuadros (texturas en `img/deco/`), cortinas de lino, lámparas de ratán, taburetes y sillas tapizadas, guirnalda y farolillos en la terraza.

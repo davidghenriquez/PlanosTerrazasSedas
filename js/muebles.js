@@ -50,6 +50,65 @@ function applyDesign(mid,eid){
     if(m.map)m.map.repeat.set(1/texSize[k],1/texSize[k]);m.needsUpdate=true}
 }
 
+/* Suelos: tarima Kaindl (lamas 1288x191) o porcelánico Viggo (1200x200 con junta) y suelo de cocina Rodano 45x45 */
+function plankTex(base,dark,light,seed,img,L,Wd,grout){
+  /* textura de 2 lamas de largo x 6 filas, a escala real: cubre (2L) x (6Wd) metros */
+  const S=1024,c=document.createElement('canvas');c.width=S;c.height=S;const x=c.getContext('2d');
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  t.userData.size=[2*L,6*Wd];
+  const draw=im=>{const r=rnd(seed),rowH=S/6,pl=S/2;x.fillStyle=grout||dark;x.fillRect(0,0,S,S);
+    for(let row=0;row<6;row++){const off=((row*0.37)%1)*pl;
+      for(let k=-1;k<3;k++){const x0=k*pl+off,y0=row*rowH,g=grout?3:1.2;
+        x.save();x.beginPath();x.rect(x0+g/2,y0+g/2,pl-g,rowH-g);x.clip();
+        if(im){const sx=r()*(im.width*.2),fl=r()<.5;x.translate(x0+(fl?pl:0),y0);x.scale(fl?-1:1,1);
+          x.drawImage(im,sx,0,im.width*.8,im.height,0,0,pl,rowH)}
+        else{const tone=(r()-.5)*.14;x.fillStyle=base;x.fillRect(x0,y0,pl,rowH);
+          x.fillStyle=tone>0?light:dark;x.globalAlpha=Math.abs(tone)*2.2;x.fillRect(x0,y0,pl,rowH);x.globalAlpha=1;
+          for(let i=0;i<22;i++){const yy=y0+r()*rowH,a=.05+r()*.12,amp=1+r()*3,f=.006+r()*.012,ph=r()*6;
+            x.strokeStyle=r()<.6?dark:light;x.globalAlpha=a;x.lineWidth=.6+r()*1.8;x.beginPath();
+            for(let X=x0;X<=x0+pl;X+=8){const Y=yy+Math.sin(X*f+ph)*amp;X===x0?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke()}
+          if(r()<.45){const cx=x0+r()*pl,cy=y0+rowH*(.3+r()*.4),rx=3+r()*6;x.globalAlpha=.45;x.fillStyle=dark;
+            x.beginPath();x.ellipse(cx,cy,rx,rx*.45,0,0,7);x.fill()}
+          x.globalAlpha=1}
+        x.restore();
+        if(!grout){x.strokeStyle='rgba(0,0,0,.22)';x.lineWidth=1.2;x.strokeRect(x0+.6,y0+.6,pl-1.2,rowH-1.2)}}}
+    t.needsUpdate=true};
+  draw(null);
+  if(img){const im=new Image();im.onload=()=>draw(im);im.src=img}
+  return t}
+function tileTex(img,base,size,grout){
+  const S=512,c=document.createElement('canvas');c.width=S;c.height=S;const x=c.getContext('2d');
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  t.userData.size=[2*size,2*size];
+  const draw=im=>{x.fillStyle=grout;x.fillRect(0,0,S,S);const h=S/2;
+    for(let i=0;i<2;i++)for(let j=0;j<2;j++){x.save();x.translate(i*h+h/2,j*h+h/2);x.rotate((i*2+j)*Math.PI/2);
+      if(im)x.drawImage(im,-h/2+1.5,-h/2+1.5,h-3,h-3);else{x.fillStyle=base;x.fillRect(-h/2+1.5,-h/2+1.5,h-3,h-3)}x.restore()}
+    t.needsUpdate=true};
+  draw(null);const im=new Image();im.onload=()=>draw(im);im.src=img;return t}
+const FM={wood:new THREE.MeshStandardMaterial({roughness:.55}),kit:new THREE.MeshStandardMaterial({roughness:.4})};
+DESIGNS.suelo=[
+  {id:'evoke',name:'Roble Evoke Coast',code:'Tarima Kaindl',swatch:'#a8804f',make:()=>({map:plankTex('#ad8352','#7d5a33','#c9a273',41,null,1.288,.191),roughness:.55})},
+  {id:'cordoba',name:'Roble Córdoba Crema',code:'Tarima Kaindl',swatch:'#c4a682',make:()=>({map:plankTex('#c6a986','#a08360','#dcc4a4',43,null,1.288,.191),roughness:.55})},
+  {id:'artic',name:'Roble Historic Artic',code:'Tarima Kaindl',swatch:'#bfb8ad',make:()=>({map:plankTex('#c3bcb1','#97907f','#dcd6cc',47,null,1.288,.191),roughness:.55})},
+  {id:'viggoroble',name:'Viggo Roble',code:'Porcelánico · mejora',swatch:'#a1876d',make:()=>({map:plankTex('#a1876d','#7b634c','#bba085',53,'img/suelo/viggo-roble.jpg',1.2,.2,'#8a7560'),roughness:.42})},
+  {id:'viggoarce',name:'Viggo Arce',code:'Porcelánico · mejora',swatch:'#c6ac91',make:()=>({map:plankTex('#c6ac91','#a58d73','#dbc6ae',59,'img/suelo/viggo-arce.jpg',1.2,.2,'#b09a80'),roughness:.42})}];
+DESIGNS.cocina=[
+  {id:'chalk',name:'Rodano Chalk',code:'Porcelánico 45x45',swatch:'#e9e5d9',make:()=>({map:tileTex('img/suelo/rodano-chalk.jpg','#e9e5d9',.45,'#cfcabd'),roughness:.4})},
+  {id:'darkgrey',name:'Rodano Dark Grey',code:'Porcelánico 45x45',swatch:'#8d8b84',make:()=>({map:tileTex('img/suelo/rodano-dark.jpg','#8d8b84',.45,'#76746e'),roughness:.4})},
+  {id:'igual',name:'Igual que la casa',code:'Continúa el suelo',swatch:'linear-gradient(135deg,#c4a682 50%,#e9e5d9 50%)',make:null}];
+const madeFloor={};
+function applyFloors(sid,cid){
+  const s=DESIGNS.suelo.find(o=>o.id===sid)||DESIGNS.suelo[0],c=DESIGNS.cocina.find(o=>o.id===cid)||DESIGNS.cocina[0];
+  const ps=madeFloor['s'+s.id]||(madeFloor['s'+s.id]=s.make());
+  for(const p of[ps])p.map.repeat.set(1/p.map.userData.size[0],1/p.map.userData.size[1]);
+  FM.wood.map=ps.map;FM.wood.roughness=ps.roughness;FM.wood.needsUpdate=true;
+  const pc=c.make?(madeFloor['c'+c.id]||(madeFloor['c'+c.id]=c.make())):ps;
+  pc.map.repeat.set(1/pc.map.userData.size[0],1/pc.map.userData.size[1]);
+  FM.kit.map=pc.map;FM.kit.roughness=pc.roughness;FM.kit.needsUpdate=true}
+/* UV en metros del mundo para que las lamas y baldosas salgan a escala y alineadas entre estancias */
+function worldUV(geo,mesh,tex){const sz=tex.userData.size,p=geo.attributes.position,uv=geo.attributes.uv;mesh.updateMatrixWorld();const v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);uv.setXY(i,v.x/sz[0],-v.z/sz[1])}uv.needsUpdate=true}
+
 const MC={};
 function mat(c,o){const k=c+(o?JSON.stringify(o):'');return MC[k]||(MC[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o||{})))}
 const steel={metalness:.75,roughness:.28},glossy={roughness:.18},stone={roughness:.35};
