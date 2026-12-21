@@ -232,7 +232,7 @@ function setInside(on,pose){
   Object.assign(ctl,on?{minDistance:.01,maxDistance:.2,enableZoom:false,enablePan:false,rotateSpeed:-.35,maxPolarAngle:Math.PI*.9,minPolarAngle:Math.PI*.1}
     :{minDistance:.5,maxDistance:45,enableZoom:true,enablePan:true,rotateSpeed:1,maxPolarAngle:Math.PI*.495,minPolarAngle:0});
   ceil.visible=on;if(ENV)ENV.up.visible=on;
-  if(on){wasPlan=plan.visible;plan.visible=false;fl.visible=true}else{plan.visible=wasPlan;fl.visible=!wasPlan}
+  if(on){wasPlan=plan.visible;plan.visible=false;fl.visible=true}else{const pv=wasPlan&&$('dis').hidden;plan.visible=pv;fl.visible=!pv}
   $('bFloor').setAttribute('aria-pressed',plan.visible);
   if(on&&cut<WH){cut=WH;hCut.value=WH;hOut.textContent='2,6 m';build()}
   hCut.disabled=on;
@@ -249,11 +249,12 @@ $('goRoom').addEventListener('change',e=>{const v=e.target.value;if(v==='')retur
 function swatches(list,key){return list.map(d=>`<button class="sw" data-g="${key}" data-id="${d.id}" aria-pressed="${design[key]===d.id}"><i style="background:${d.swatch}"></i><b>${esc(d.name)}</b><small>${esc(d.code)}</small></button>`).join('')}
 function drawSw(){$('swM').innerHTML=swatches(DESIGNS.mueble,'m');$('swE').innerHTML=swatches(DESIGNS.encimera,'e');$('swS').innerHTML=swatches(DESIGNS.suelo,'s');$('swC').innerHTML=swatches(DESIGNS.cocina,'c')}
 function useDesign(){applyDesign(design.m,design.e);applyFloors(design.s,design.c);drawSw();try{localStorage.setItem('sedas-design',JSON.stringify(design))}catch(e){}}
-$('dis').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;design[b.dataset.g]=b.dataset.id;useDesign()});
-$('bDis').addEventListener('click',()=>{const p=$('dis'),on=p.hidden;p.hidden=!on;$('bDis').setAttribute('aria-pressed',on)});
+function showFloors(){if(plan.visible){plan.visible=false;fl.visible=true;wasPlan=false;$('bFloor').setAttribute('aria-pressed',false)}}
+$('dis').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;design[b.dataset.g]=b.dataset.id;useDesign();showFloors()});
+$('bDis').addEventListener('click',()=>{const p=$('dis'),on=p.hidden;p.hidden=!on;$('bDis').setAttribute('aria-pressed',on);if(on)showFloors()});
 $('disX').addEventListener('click',()=>{$('dis').hidden=true;$('bDis').setAttribute('aria-pressed',false)});
 $('vIn').addEventListener('click',()=>setInside(true));
-$('vOut').addEventListener('click',()=>setInside(false));
+$('vOut').addEventListener('click',()=>{setInside(false);showFloors()});
 $('bReal').addEventListener('click',()=>setReal(!real));
 $('bEnv').addEventListener('click',()=>setEnv(!envOn));
 /* Fotos */
