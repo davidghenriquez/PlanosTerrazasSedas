@@ -213,7 +213,7 @@ p5d:{
     ['Baño','2,93 m²',3.5,8.4],['Terraza','4,94 m²',11.65,2.7,1],['Tendedero','1,30 m²',11.65,0.75],['Entrada','',0.9,2.85]],
   views:{terr:[[11.6,1.6,2.6],[6.0,1.0,2.3]],salon:[[4.4,1.6,3.6],[10.5,1.0,1.6]],kitchenOpen:[[5.6,1.6,3.4],[4.3,0.9,0.6]]},
   furn(fg){
-    put(fg,kitchenRun(2.36,.62,-.1),4.73,.87);
+    put(fg,kitchenRun(2.36,-.62,0),4.73,.87,Math.PI);
     put(fg,fridge,3.22,1.75,Math.PI/2);
     put(fg,tvUnit(2.6),8.35,.82);
     put(fg,rug(2.2,1.8,'#d9cfbd'),8.6,2.5);
@@ -318,7 +318,7 @@ d4:{
     ['Dormitorio 2','',4.0,9.4],['Dormitorio 3','',6.5,9.4],['Dormitorio 4','',9.0,8.6],['Terraza','',11.35,6.0,1],['Entrada','',1.2,1.3]],
   views:{terr:[[11.4,1.6,4.0],[4.0,1.0,3.5]],salon:[[4.0,1.6,3.6],[10.5,1.0,3.6]],kitchenOpen:[[3.0,1.6,2.6],[1.6,0.9,5.0]]},
   furn(fg){
-    put(fg,kitchenRun(2.5,-.5,.55),2.11,4.72,Math.PI);
+    put(fg,kitchenRun(2.5,-.5,.55),2.11,4.72);
     put(fg,fridgeCol,.52,3.82,Math.PI/2);
     put(fg,dining(1.7,.95),5.55,3.42);
     for(const x of[5.0,5.55,6.1]){put(fg,uphChair,x,2.72);put(fg,uphChair,x,4.12,Math.PI)}
