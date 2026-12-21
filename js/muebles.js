@@ -153,3 +153,15 @@ function kitchenRun(L,hob,sink){return g=>{const x0=-L/2,x1=L/2,Z0=-.3,Z1=.3;
 function fridge(g){B(g,-.3,-.3,.3,.3,0,2.0,'#d0d3d5',.01,steel);B(g,-.3,.299,.3,.302,1.18,1.19,'#8f9497');
   B(g,.2,.3,.23,.34,1.3,1.9,'#e8eaeb',.008,steel);B(g,.2,.3,.23,.34,.5,1.08,'#e8eaeb',.008,steel)}
 function shower(x1,z1,x2,z2,screenSide){return g=>{B(g,x1,z1,x2,z2,0,.05,'#f2f2f2',.01)}}
+
+/* Estantería alta y abierta para adornos (separa la entrada del salón) */
+function shelf(w,d,h){return g=>{const T=.025,c='#b08a5e';
+  B(g,-w/2,-d/2,-w/2+T,d/2,0,h,c);B(g,w/2-T,-d/2,w/2,d/2,0,h,c);
+  const n=5;for(let i=0;i<n;i++){const y=i===0?.05:i*(h-.03)/(n-1);B(g,-w/2,-d/2,w/2,d/2,y,y+T,c)}
+  const lv=i=>i*(h-.03)/(n-1)+T;
+  Cy(g,-.25,0,.06,lv(1),lv(1)+.26,'#e8e2d6',null,.04);Cy(g,.05,0,.05,lv(1),lv(1)+.16,'#5f7464');B(g,.22,-.1,.38,.1,lv(1),lv(1)+.2,'#c99a5b',.01);
+  for(let k=0;k<6;k++)B(g,-.38+k*.045,-.1,-.35+k*.045,.1,lv(2),lv(2)+.2+(k%3)*.02,['#8e938a','#c99a5b','#5f7464','#d8cdb6'][k%4]);
+  Sp(g,.2,lv(2)+.1,0,.1,'#7b9467');
+  Cy(g,-.15,0,.09,lv(3),lv(3)+.04,'#d9d3c7');Sp(g,-.15,lv(3)+.08,0,.06,'#d9a441');Cy(g,.25,0,.04,lv(3),lv(3)+.3,'#2e2c29',null,.02);
+  Cy(g,0,0,.1,lv(4),lv(4)+.12,'#b8704a',null,.12);Sp(g,0,lv(4)+.2,0,.13,'#6c8d57');
+}}

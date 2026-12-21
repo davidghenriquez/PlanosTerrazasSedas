@@ -48,16 +48,17 @@ p6a:{
   label:'3 dormitorios · Portal 6, 3ºA',title:'P6 3ºA',tex:'img/p6-3a.jpg',W:15.3,H:8.1,kitchen:true,
   facts:[['80,59 m²','útiles interiores'],['9,83 m²','terraza'],['116,05 m²','construidos con ZZCC']],
   segs:P6segs,robes:P6robes,floors:P6floors,rooms:P6rooms,
-  views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[7.0,1.65,3.3],[1.0,1.1,1.6]]},
+  views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[3.2,1.6,3.3],[6.6,0.8,0.9]]},
   furn(fg,variant){
-put(fg,rug(2.1,2.3,'#d9cfbd'),6.05,1.55);
-put(fg,lSofa(2.3,.92,.75),5.06,1.5,Math.PI/2);
-put(fg,coffee(.6,.9),6.25,1.95);
-put(fg,tvUnit(1.8),7.36,1.55,-Math.PI/2);
+put(fg,rug(2.4,1.9,'#d9cfbd'),5.5,1.7);
+put(fg,lSofa(2.15,.92,.55),5.475,2.29,Math.PI);
+put(fg,coffee(.8,.5),5.9,1.5);
+put(fg,tvUnit(1.8),5.5,.48);
+put(fg,shelf(1.0,.32,1.6),6.05,2.98);
 put(fg,dining(.9,1.65),3.45,1.65);
 for(const z of[1.1,1.65,2.2]){put(fg,chair(WOOD,'#ece6da'),2.72,z,Math.PI/2);put(fg,chair(WOOD,'#ece6da'),4.18,z,-Math.PI/2)}
 put(fg,pendant(3.45,1.65,1.75),0,0);
-put(fg,floorLamp,4.45,.45);
+put(fg,floorLamp,7.2,.55);
 put(fg,plant(1.3),2.65,3.45);
 variant('c',g=>put(g,sideboard(1.8),4.8,3.65,Math.PI));
 
