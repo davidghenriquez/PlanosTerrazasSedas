@@ -78,9 +78,10 @@ variant('c',g=>put(g,sideboard(1.5),4.05,3.65,Math.PI));
   B(g,4.55,5.8,5.15,6.2,.85,.902,'#c3c7ca',.01,steel);B(g,4.6,5.84,5.1,6.16,.83,.904,'#8e9396',.03,steel);
   Cy(g,4.85,6.23,.016,.9,1.22,'#cfd3d6',steel);B(g,4.835,6.04,4.865,6.24,1.19,1.22,'#cfd3d6',0,steel);
   /* muebles altos y campana */
-  for(const[a,b]of[[2.32,3.1],[3.8,6.33]]){B(g,a,6.0,b,Z1,1.45,2.15,KM.cab,.005);
-    for(let x=a+.6;x<b-.05;x+=.6)B(g,x-.003,5.996,x+.003,6.0,1.47,2.13,'#b4b0a7')}
-  B(g,3.12,5.88,3.78,Z1,1.5,1.6,'#c3c7ca',.01,steel);B(g,3.33,6.05,3.57,Z1,1.6,2.3,'#c3c7ca',0,steel);
+  /* muebles altos continuos con campana oculta integrada (Balay 3BF356EX) bajo el módulo de la placa */
+  B(g,2.32,6.0,6.33,Z1,1.45,2.15,KM.cab,.005);
+  for(let x=2.92;x<6.3;x+=.6)B(g,x-.003,5.996,x+.003,6.0,1.47,2.13,'#b4b0a7');
+  B(g,3.19,5.96,3.71,6.02,1.405,1.45,'#c3c7ca',.005,steel);
   /* tostadora y frutero */
   B(g,5.6,6.0,5.9,6.18,.9,1.08,'#b8312f',.03,glossy);Cy(g,2.7,5.95,.14,.9,.95,'#e8e2d6');Sp(g,2.66,.99,5.93,.05,'#d9a441');Sp(g,2.76,.99,5.97,.05,'#c0392b');
 }

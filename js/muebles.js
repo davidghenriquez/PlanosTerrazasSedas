@@ -3,7 +3,7 @@ const M={
   wall:new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:.95}),
   glass:new THREE.MeshPhysicalMaterial({color:0xbfd8e2,transparent:true,opacity:.28,roughness:.05,depthWrite:false}),
   door:new THREE.MeshStandardMaterial({color:0xf7f6f2,roughness:.4}),
-  slat:new THREE.MeshStandardMaterial({color:0xcfcac0,transparent:true,opacity:.6,roughness:1}),
+  slat:new THREE.MeshStandardMaterial({color:0x9b7652,roughness:.9}),
   robe:new THREE.MeshStandardMaterial({color:0xf5f4f0,roughness:.45}),
   alu:new THREE.MeshStandardMaterial({color:0x4b4f53,roughness:.45,metalness:.35}),
   lac:new THREE.MeshStandardMaterial({color:0xf7f6f2,roughness:.4}),
@@ -189,8 +189,8 @@ function kitchenRun(L,hob,sink){return g=>{const x0=-L/2,x1=L/2,Z0=-.3,Z1=.3;
   B(g,hob-.32,Z0-.01,hob+.32,Z0,.14,.74,INK,0,glossy);B(g,hob-.27,Z0-.04,hob+.27,Z0-.01,.69,.71,'#cfd3d6',0,steel);
   B(g,sink-.3,-.2,sink+.3,.2,.85,.902,'#c3c7ca',.01,steel);B(g,sink-.25,-.16,sink+.25,.16,.83,.904,'#8e9396',.03,steel);
   Cy(g,sink,.23,.016,.9,1.22,'#cfd3d6',steel);B(g,sink-.015,.04,sink+.015,.24,1.19,1.22,'#cfd3d6',0,steel);
-  for(const[a,b]of[[x0,hob-.33],[hob+.33,x1]])if(b-a>.2){B(g,a,0,b,Z1,1.45,2.15,KM.cab,.005);for(let x=a+.6;x<b-.05;x+=.6)B(g,x-.003,-.004,x+.003,0,1.47,2.13,'#b4b0a7')}
-  B(g,hob-.32,-.12,hob+.32,Z1,1.5,1.6,'#c3c7ca',.01,steel);B(g,hob-.12,.05,hob+.12,Z1,1.6,2.3,'#c3c7ca',0,steel);
+  B(g,x0,0,x1,Z1,1.45,2.15,KM.cab,.005);for(let x=x0+.6;x<x1-.05;x+=.6)B(g,x-.003,-.004,x+.003,0,1.47,2.13,'#b4b0a7');
+  B(g,hob-.26,-.04,hob+.26,.02,1.405,1.45,'#c3c7ca',.005,steel);
 }}
 function fridge(g){B(g,-.3,-.3,.3,.3,0,2.0,'#d0d3d5',.01,steel);B(g,-.3,.299,.3,.302,1.18,1.19,'#8f9497');
   B(g,.2,.3,.23,.34,1.3,1.9,'#e8eaeb',.008,steel);B(g,.2,.3,.23,.34,.5,1.08,'#e8eaeb',.008,steel)}
@@ -290,5 +290,7 @@ function entornoP6(){
   EB(g,-80,-60,-66,90,G-.25,G-.05,EM.road);EB(g,-200,-200,-80,200,G-.3,G-.1,EM.field);EB(g,15.3,-200,200,200,G-.3,G-.1,EM.field);
   EB(g,-80,-200,15.3,-60,G-.3,G-.1,EM.field);EB(g,-80,90,15.3,200,G-.3,G-.1,EM.field);
   for(let z=-55;z<90;z+=9){const c=new THREE.Mesh(new THREE.SphereGeometry(2.2,10,8),EM.hedge);c.position.set(-70,G+4,z);g.add(c)}
+  EB(g,15.3,-23,21,52,G-.2,G,EM.pave);EB(g,24,-120,32,160,G-.25,G-.05,EM.road);
+  for(let z=-50;z<90;z+=8){EB(g,21.8,z-.12,22.2,z+.12,G,G+3,EM.wood);const c=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,8),EM.hedge);c.position.set(22,G+4.6,z);g.add(c)}
   return{g,up};
 }
