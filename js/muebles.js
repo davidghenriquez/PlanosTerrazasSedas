@@ -165,3 +165,10 @@ function shelf(w,d,h){return g=>{const T=.025,c='#b08a5e';
   Cy(g,-.15,0,.09,lv(3),lv(3)+.04,'#d9d3c7');Sp(g,-.15,lv(3)+.08,0,.06,'#d9a441');Cy(g,.25,0,.04,lv(3),lv(3)+.3,'#2e2c29',null,.02);
   Cy(g,0,0,.1,lv(4),lv(4)+.12,'#b8704a',null,.12);Sp(g,0,lv(4)+.2,0,.13,'#6c8d57');
 }}
+
+/* Separador de listones de madera finos con hueco entre ellos, de suelo a casi techo */
+function slatDivider(L,h){return g=>{const c='#b08a5e',w=.035,gap=.065;
+  B(g,-L/2,-.04,L/2,.04,0,.04,c);B(g,-L/2,-.04,L/2,.04,h-.04,h,c);
+  const n=Math.floor((L-w)/(w+gap))+1,s=(L-w)/(n-1);
+  for(let i=0;i<n;i++){const x=-L/2+i*s;B(g,x,-.03,x+w,.03,.04,h-.04,c)}
+}}

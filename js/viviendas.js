@@ -50,17 +50,17 @@ p6a:{
   segs:P6segs,robes:P6robes,floors:P6floors,rooms:P6rooms,
   views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[3.2,1.6,3.3],[6.6,0.8,0.9]]},
   furn(fg,variant){
-put(fg,rug(2.4,1.9,'#d9cfbd'),5.5,1.7);
-put(fg,lSofa(2.15,.92,.55),5.475,2.29,Math.PI);
-put(fg,coffee(.8,.5),5.9,1.5);
-put(fg,tvUnit(1.8),5.5,.48);
-put(fg,shelf(1.0,.32,1.6),6.05,2.98);
+put(fg,rug(2.3,1.9,'#d9cfbd'),6.4,1.6);
+put(fg,lSofa(2.15,.92,.55),6.525,2.29,Math.PI).scale.x=-1;
+put(fg,coffee(.8,.5),6.0,1.45);
+put(fg,tvUnit(1.8),6.5,.48);
+put(fg,slatDivider(2.15,2.4),6.525,2.98);
 put(fg,dining(.9,1.65),3.45,1.65);
 for(const z of[1.1,1.65,2.2]){put(fg,chair(WOOD,'#ece6da'),2.72,z,Math.PI/2);put(fg,chair(WOOD,'#ece6da'),4.18,z,-Math.PI/2)}
 put(fg,pendant(3.45,1.65,1.75),0,0);
-put(fg,floorLamp,7.2,.55);
+put(fg,floorLamp,5.25,.45);
 put(fg,plant(1.3),2.65,3.45);
-variant('c',g=>put(g,sideboard(1.8),4.8,3.65,Math.PI));
+variant('c',g=>put(g,sideboard(1.5),4.05,3.65,Math.PI));
 
 /* Cocina: frente bajo con fregadero, placa y horno */
 {const g=fg,Z0=5.7,Z1=6.3;
@@ -91,7 +91,7 @@ variant('a',g=>{
   B(g,3.25,4.08,6.33,4.4,0,.1,'#4d4a46');B(g,3.25,4.04,6.33,4.4,.1,.9,'#f1efe9',.005);
   for(let x=3.85;x<6.3;x+=.6)B(g,x-.003,4.396,x+.003,4.4,.12,.88,'#b4b0a7');
   B(g,3.2,3.72,6.35,4.4,.9,.95,'#3a3835',.006,stone);
-  for(const x of[3.75,4.55,5.35])put(g,stool,x,3.42);
+  for(const x of[3.6,4.3,5.0])put(g,stool,x,3.42);
   for(const x of[3.9,4.8,5.7]){Cy(g,x,4.06,.004,1.85,2.6,DARK);
     Cy(g,x,4.06,.13,1.68,1.85,mat('#2e2c29',{roughness:.5}),null,.03);Cy(g,x,4.06,.11,1.675,1.68,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}
   B(g,3.5,3.9,3.9,4.2,.95,.97,'#e8e2d6',.01);Sp(g,4.95,1.0,4.15,.05,'#d9a441');
