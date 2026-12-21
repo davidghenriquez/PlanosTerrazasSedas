@@ -244,8 +244,8 @@ const EM={wall:new THREE.MeshStandardMaterial({color:'#f3f1ec',roughness:.9}),sl
 function EB(g,x1,z1,x2,z2,y1,y2,m){const b=new THREE.Mesh(new THREE.BoxGeometry(x2-x1,y2-y1,z2-z1),m);b.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);g.add(b);return b}
 /* Ala de 5 plantas + ático. face: lado que da al patio ('-x','+z','-z'); a..b: tramo a lo largo de la fachada; n0..n1: fondo (n0 = línea de barandillas).
    skip(f,s0,s1): tramos que no se dibujan (la propia vivienda) */
-function wing(g,face,a,b,n0,n1,G,skip){
-  const F=3,L=5,P=(s0,s1,m0,m1,y0,y1,mt)=>{   /* s: a lo largo, m: hacia dentro desde la barandilla */
+function wing(g,face,a,b,n0,n1,G,skip,Lf){
+  const F=3,L=Lf||5,P=(s0,s1,m0,m1,y0,y1,mt)=>{   /* s: a lo largo, m: hacia dentro desde la barandilla */
     const lo=Math.min(s0,s1),hi=Math.max(s0,s1);
     if(face==='-x')return EB(g,n0+m0,lo,n0+m1,hi,y0,y1,mt);
     if(face==='+z')return EB(g,lo,n0-m1,hi,n0-m0,y0,y1,mt);
@@ -272,7 +272,9 @@ function entornoP6(){
   wing(up,'-x',-23,52,0,15.3,G,(f,s0,s1)=>f<4?[]:[[s0,s1]]);
   EB(up,0,0,2,8.05,2.95,3.12,EM.slab);
   /* Ala derecha (perpendicular, muy cerca) y ala izquierda (lejos) */
-  wing(g,'+z',-50,-.5,-8,-23,G);
+  /* Ala derecha escalonada: 5 plantas junto a mi ala, baja a 4 y a 3 hacia el extremo, con cubiertas ajardinadas */
+  wing(g,'+z',-24,-.5,-8,-23,G,null,5);wing(g,'+z',-37,-24,-8,-23,G,null,4);wing(g,'+z',-50,-37,-8,-23,G,null,3);
+  for(const[x1,x2,L]of[[-37,-24,4],[-50,-37,3]]){const y=G+L*3+.15;EB(g,x1+.5,-22.5,x2-.5,-21.6,y,y+.7,EM.hedge);EB(g,x1+.5,-12.5,x1+1.4,-8.6,y,y+.7,EM.hedge)}
   wing(g,'-z',-50,-.5,37,52,G);
   /* Patio: losas, jardineras, pádel, parque infantil, piscina y edificios bajos */
   EB(g,-64,-8,0,37,G-.2,G,EM.pave);
