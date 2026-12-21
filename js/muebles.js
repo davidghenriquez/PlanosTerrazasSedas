@@ -214,3 +214,17 @@ function slatDivider(L,h){return g=>{const c='#b08a5e',w=.035,gap=.065;
   const n=Math.floor((L-w)/(w+gap))+1,s=(L-w)/(n-1);
   for(let i=0;i<n;i++){const x=-L/2+i*s;B(g,x,-.03,x+w,.03,.04,h-.04,c)}
 }}
+
+/* Mobiliario de exterior: estructura de teca y cojines crudos */
+function outSofa(w,d,n){return g=>{const T='#9b7652',C='#ece6da',C2='#e2dacb';
+  for(const sx of[-1,1])for(const sz of[-1,1])B(g,sx*(w/2-.04)-.03,sz*(d/2-.04)-.03,sx*(w/2-.04)+.03,sz*(d/2-.04)+.03,0,.14,T);
+  B(g,-w/2,-d/2,w/2,d/2,.14,.2,T,.01);
+  for(let i=0;i<9;i++){const z=-d/2+.05+i*(d-.1)/8;B(g,-w/2+.02,z-.015,w/2-.02,z+.015,.2,.22,T)}
+  B(g,-w/2,-d/2,-w/2+.08,d/2,.2,.6,T,.01);B(g,w/2-.08,-d/2,w/2,d/2,.2,.6,T,.01);B(g,-w/2,-d/2,w/2,-d/2+.06,.2,.72,T,.01);
+  const iw=w-.16,cw=iw/n;
+  for(let i=0;i<n;i++){const x=-iw/2+i*cw;B(g,x+.01,-d/2+.08,x+cw-.01,d/2-.02,.22,.36,C,.05);B(g,x+.02,-d/2+.06,x+cw-.02,-d/2+.22,.36,.74,C2,.07)}
+  B(g,-iw/2+.1,-d/2+.2,-iw/2+.42,-d/2+.3,.36,.66,'#7b8f6e',.07);if(n>1)B(g,iw/2-.42,-d/2+.2,iw/2-.1,-d/2+.3,.36,.66,'#c99a5b',.07);
+}}
+function outTable(w,d){return g=>{const T='#9b7652';B(g,-w/2,-d/2,w/2,d/2,.36,.4,T,.01);
+  for(const sx of[-1,1])for(const sz of[-1,1])B(g,sx*(w/2-.05)-.025,sz*(d/2-.05)-.025,sx*(w/2-.05)+.025,sz*(d/2-.05)+.025,0,.36,T);
+  Cy(g,-.2,0,.07,.4,.46,'#e8e2d6');Cy(g,.15,0,.05,.4,.62,'#d6d0c4',null,.03);Sp(g,.15,.68,0,.06,'#7b9467')}}

@@ -194,7 +194,7 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 /* ---------- Diseños, acabado realista, vista desde dentro y fotos ---------- */
-let wasPlan=true,inside=false,real=false,envTex=null,design={m:'blanco',e:'grisexpo'};
+let wasPlan=true,inside=false,real=false,envTex=null,design={m:'blanco',e:'motiongrey'};
 try{Object.assign(design,JSON.parse(localStorage.getItem('sedas-design')||'{}'))}catch(e){}
 const ceil=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshStandardMaterial({color:0xfbfaf7,roughness:.95,side:THREE.DoubleSide}));
 ceil.rotation.x=Math.PI/2;ceil.visible=false;ceil.castShadow=true;S.add(ceil);

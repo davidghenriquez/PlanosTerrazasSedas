@@ -118,9 +118,11 @@ put(fg,vanity(.8),8.05,3.75,Math.PI/2);
 put(fg,bathtub(1.75,.7),8.7,4.95);
 
 /* Terraza y tendedero */
-put(fg,roundTable,.95,1.25);
-put(fg,chair('#4d4a44','#d8d1c4'),.95,.62);put(fg,chair('#4d4a44','#d8d1c4'),.95,1.88,Math.PI);
-put(fg,lounger,.75,3.4);
+/* Terraza: sofá de exterior de dos plazas con un sillón a cada lado y mesa baja */
+put(fg,outSofa(1.5,.8,2),.5,2.65,Math.PI/2);
+put(fg,outSofa(.75,.75,1),.55,1.25,Math.PI/2);put(fg,outSofa(.75,.75,1),.55,4.05,Math.PI/2);
+put(fg,outTable(.9,.5),1.45,2.65,Math.PI/2);
+put(fg,rug(1.5,2.6,'#d8d0c0'),1.15,2.65);
 put(fg,plant(1.4),.4,.35);put(fg,plant(1.1),1.65,4.95);
 put(fg,washer,1.68,6.0,-Math.PI/2);
   }
