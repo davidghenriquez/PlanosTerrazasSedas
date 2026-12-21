@@ -48,7 +48,7 @@ p6a:{
   label:'3 dormitorios · Portal 6, 3ºA',title:'P6 3ºA',tex:'img/p6-3a.jpg',W:15.3,H:8.1,kitchen:true,
   facts:[['80,59 m²','útiles interiores'],['9,83 m²','terraza'],['116,05 m²','construidos con ZZCC']],
   segs:P6segs,robes:P6robes,floors:P6floors,rooms:P6rooms,
-  views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[3.2,1.6,3.3],[6.6,0.8,0.9]]},
+  views:{terr:[[0.8,1.6,3.0],[6.0,1.0,1.2]],salon:[[3.2,1.6,3.3],[6.6,0.8,0.9]],kitchenOpen:[[3.9,1.6,1.3],[4.6,0.9,6.0]],kitchenClosed:[[2.7,1.6,4.3],[5.6,1.0,6.0]]},
   furn(fg,variant){
 put(fg,rug(2.3,1.9,'#d9cfbd'),6.4,1.6);
 put(fg,lSofa(2.15,.92,.55),6.525,2.29,Math.PI).scale.x=-1;
@@ -65,11 +65,11 @@ variant('c',g=>put(g,sideboard(1.5),4.05,3.65,Math.PI));
 /* Cocina: frente bajo con fregadero, placa y horno */
 {const g=fg,Z0=5.7,Z1=6.3;
   B(g,2.32,Z0+.06,6.33,Z1,0,.1,'#4d4a46');
-  B(g,2.32,Z0,6.33,Z1,.1,.86,'#f1efe9',.005);
+  B(g,2.32,Z0,6.33,Z1,.1,.86,KM.cab,.005);
   for(let x=2.92;x<6.3;x+=.6)B(g,x-.003,Z0-.004,x+.003,Z0,.12,.84,'#b4b0a7');
   for(let x=2.32;x<6.25;x+=.6)if(Math.abs(x-3.15)>.3)B(g,x+.1,Z0-.03,x+.5,Z0,.78,.795,'#9da1a4',0,steel);
-  B(g,2.3,Z0-.03,6.35,Z1+.01,.86,.9,'#3a3835',.004,stone);
-  B(g,2.32,Z1-.02,6.33,Z1,.9,1.45,'#d8d2c6');
+  B(g,2.3,Z0-.03,6.35,Z1+.01,.86,.9,KM.top,.004);
+  B(g,2.32,Z1-.02,6.33,Z1,.9,1.45,KM.top);
   /* placa de inducción y horno */
   B(g,3.15,Z0+.05,3.75,Z1-.05,.9,.906,INK,0,glossy);
   for(const[x,z,r]of[[3.3,5.88,.07],[3.6,5.88,.09],[3.3,6.12,.09],[3.6,6.12,.07]])Cy(g,x,z,r,.906,.908,'#3a3a3a',glossy);
@@ -78,7 +78,7 @@ variant('c',g=>put(g,sideboard(1.5),4.05,3.65,Math.PI));
   B(g,4.55,5.8,5.15,6.2,.85,.902,'#c3c7ca',.01,steel);B(g,4.6,5.84,5.1,6.16,.83,.904,'#8e9396',.03,steel);
   Cy(g,4.85,6.23,.016,.9,1.22,'#cfd3d6',steel);B(g,4.835,6.04,4.865,6.24,1.19,1.22,'#cfd3d6',0,steel);
   /* muebles altos y campana */
-  for(const[a,b]of[[2.32,3.1],[3.8,6.33]]){B(g,a,6.0,b,Z1,1.45,2.15,'#f1efe9',.005);
+  for(const[a,b]of[[2.32,3.1],[3.8,6.33]]){B(g,a,6.0,b,Z1,1.45,2.15,KM.cab,.005);
     for(let x=a+.6;x<b-.05;x+=.6)B(g,x-.003,5.996,x+.003,6.0,1.47,2.13,'#b4b0a7')}
   B(g,3.12,5.88,3.78,Z1,1.5,1.6,'#c3c7ca',.01,steel);B(g,3.33,6.05,3.57,Z1,1.6,2.3,'#c3c7ca',0,steel);
   /* tostadora y frutero */
@@ -88,12 +88,12 @@ variant('c',g=>put(g,fridgeCol,5.625,4.3));
 variant('a',g=>put(g,fridgeCol,6.05,5.05,-Math.PI/2));
 /* Isla con taburetes (cocina abierta) */
 variant('a',g=>{
-  B(g,3.25,4.08,6.33,4.4,0,.1,'#4d4a46');B(g,3.25,4.04,6.33,4.4,.1,.9,'#f1efe9',.005);
+  B(g,3.25,4.08,6.33,4.4,0,.1,'#4d4a46');B(g,3.25,4.04,6.33,4.4,.1,.9,KM.cab,.005);
   for(let x=3.85;x<6.3;x+=.6)B(g,x-.003,4.396,x+.003,4.4,.12,.88,'#b4b0a7');
-  B(g,3.2,3.72,6.35,4.4,.9,.95,'#3a3835',.006,stone);
+  B(g,3.2,3.72,6.35,4.4,.9,.95,KM.top,.006);
   for(const x of[3.6,4.3,5.0])put(g,stool,x,3.42);
   for(const x of[3.9,4.8,5.7]){Cy(g,x,4.06,.004,1.85,2.6,DARK);
-    Cy(g,x,4.06,.13,1.68,1.85,mat('#2e2c29',{roughness:.5}),null,.03);Cy(g,x,4.06,.11,1.675,1.68,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}
+    Cy(g,x,4.06,.13,1.6,1.85,mat('#c8a26b',{roughness:.95}),null,.07);Cy(g,x,4.06,.11,1.675,1.68,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}
   B(g,3.5,3.9,3.9,4.2,.95,.97,'#e8e2d6',.01);Sp(g,4.95,1.0,4.15,.05,'#d9a441');
 });
 
@@ -190,7 +190,7 @@ p5d:{
   floors:[[0.3,0.3,10.5,9.2,'#cdb894'],[2.55,7.6,4.57,9.2,'#dfe2e3'],[10.8,0.3,12.55,4.37,'#bdb7ac']],
   rooms:[['Salón comedor cocina','24,60 m²',7.6,2.0],['Distribuidor','8,31 m²',2.0,2.85],['Dormitorio 2','13,03 m²',6.9,5.3],['Dormitorio 1','13,90 m²',6.3,7.8],
     ['Baño','2,93 m²',3.5,8.4],['Terraza','4,94 m²',11.65,2.7,1],['Tendedero','1,30 m²',11.65,0.75],['Entrada','',0.9,2.85]],
-  views:{terr:[[11.6,1.6,2.6],[6.0,1.0,2.3]],salon:[[4.4,1.6,3.6],[10.5,1.0,1.6]]},
+  views:{terr:[[11.6,1.6,2.6],[6.0,1.0,2.3]],salon:[[4.4,1.6,3.6],[10.5,1.0,1.6]],kitchenOpen:[[5.6,1.6,3.4],[4.3,0.9,0.6]]},
   furn(fg){
     put(fg,kitchenRun(2.36,.62,-.1),4.73,.87);
     put(fg,fridge,3.22,1.75,Math.PI/2);
@@ -295,7 +295,7 @@ d4:{
   floors:[[0.2,0,10.3,11.0,'#cdb894'],[0.2,5.07,3.35,6.55,'#dfe2e3'],[4.3,5.1,6.85,6.55,'#dfe2e3'],[0.2,3.15,3.4,5.05,'#d9d9d4'],[10.52,2.0,12.25,9.8,'#bdb7ac']],
   rooms:[['Salón comedor','',6.0,3.4],['Cocina','',1.8,3.9],['Baño 1','',1.8,5.8],['Baño 2','',5.6,5.8],['Dormitorio principal','',1.4,9.3],
     ['Dormitorio 2','',4.0,9.4],['Dormitorio 3','',6.5,9.4],['Dormitorio 4','',9.0,8.6],['Terraza','',11.35,6.0,1],['Entrada','',1.2,1.3]],
-  views:{terr:[[11.4,1.6,4.0],[4.0,1.0,3.5]],salon:[[4.0,1.6,3.6],[10.5,1.0,3.6]]},
+  views:{terr:[[11.4,1.6,4.0],[4.0,1.0,3.5]],salon:[[4.0,1.6,3.6],[10.5,1.0,3.6]],kitchenOpen:[[3.0,1.6,2.6],[1.6,0.9,5.0]]},
   furn(fg){
     put(fg,kitchenRun(2.5,-.5,.55),2.11,4.72,Math.PI);
     put(fg,fridgeCol,.52,3.82,Math.PI/2);

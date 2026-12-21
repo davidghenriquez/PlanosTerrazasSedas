@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modelo 3D Terrazas de las Sedas</title>
-<meta name="claude:search" content="Modelo 3D interactivo de las viviendas de 2, 3 y 4 dormitorios con terraza de una promoción residencial, levantadas a partir de sus planos comerciales en 2D. Un desplegable elige la vivienda. Se gira, se acerca y se recorre con el ratón, el teclado o botones de desplazamiento, se cambia de vista (planta, 3D, desde la terraza, desde el salón), con cocina abierta o cerrada, muebles, etiquetas de superficies y altura de muros ajustable. Parecido a un visor de planos o maqueta virtual de vivienda.">
+<meta name="claude:search" content="Modelo 3D interactivo de las viviendas de 2, 3 y 4 dormitorios con terraza de una promoción residencial, levantadas a partir de sus planos comerciales en 2D. Un desplegable elige la vivienda; un panel de diseños cambia el mueble y la encimera de la cocina, se puede entrar en la vivienda y hacer fotos realistas. Se gira, se acerca y se recorre con el ratón, el teclado o botones de desplazamiento, se cambia de vista (planta, 3D, desde la terraza, desde el salón), con cocina abierta o cerrada, muebles, etiquetas de superficies y altura de muros ajustable. Parecido a un visor de planos o maqueta virtual de vivienda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,6 +54,25 @@ input[type=range]{width:120px;accent-color:var(--olive)}
 .nav{position:absolute;top:10px;right:12px;flex-direction:column;opacity:.85}.nav:hover{opacity:1}
 .pad{display:grid;grid-template-columns:repeat(3,40px);gap:2px}.pad button{padding:0;min-height:34px;font-size:12px}.pad [data-m=f]{grid-area:1/2}.pad [data-m=l]{grid-area:2/1}.pad [data-m=b]{grid-area:2/2}.pad [data-m=r]{grid-area:2/3}
 .kl{font-size:13px;color:var(--mute);padding:0 4px 0 8px}
+.panel{position:absolute;right:12px;bottom:76px;width:min(340px,calc(100% - 24px));max-height:calc(100% - 96px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgb(0 0 0/.15);z-index:5}
+.panel header{display:flex;justify-content:space-between;align-items:center}
+.panel h2{font:500 20px/1.1 Jost,sans-serif;margin:0}.panel h3{font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--mute)}
+.panel .sub{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px;border:1px solid var(--line);text-align:left;height:auto}
+.sw i{display:block;width:100%;height:34px;border-radius:6px;border:1px solid rgb(0 0 0/.08)}
+.sw b{font-size:12px;line-height:1.2}.sw small{font-size:11px;color:var(--mute)}
+.sw[aria-pressed=true]{background:var(--panel);color:var(--ink);border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
+.panel .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.panel .row button{border:1px solid var(--line)}
+.panel select{font:500 14px Inter,sans-serif;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0 8px}
+.pri{background:var(--olive)!important;color:var(--bg)!important}
+.shots{width:min(760px,calc(100% - 24px));z-index:6}
+#shotGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+#shotGrid figure{margin:0}#shotGrid img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
+#shotGrid figure.big{grid-column:1/-1}#shotGrid figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+#shotGrid a{color:var(--olive);font-weight:600}
+@media (max-width:700px){.panel{left:8px;right:8px;width:auto;bottom:62px;max-height:calc(100% - 76px)}}
 @media (max-width:700px){
   header{padding:8px 12px;gap:6px 12px;align-items:center}
   h1{font-size:20px;width:100%}
@@ -88,11 +107,15 @@ input[type=range]{width:120px;accent-color:var(--olive)}
       <button data-v="top">Planta</button>
       <button data-v="terr"><span class="lg">Desde la </span>terraza</button>
       <button data-v="salon"><span class="lg">Desde el </span>salón</button>
+      <button data-v="in">Dentro</button>
     </div>
     <div class="grp" id="kit">
       <span class="kl">Cocina</span>
       <button data-k="c" aria-pressed="true">Cerrada</button>
       <button data-k="a" aria-pressed="false">Abierta</button>
+    </div>
+    <div class="grp">
+      <button id="bDis" aria-pressed="false">Diseños</button>
     </div>
     <div class="grp">
       <button id="bFloor" aria-pressed="true">Plano<span class="lg"> en el suelo</span></button>
@@ -101,11 +124,28 @@ input[type=range]{width:120px;accent-color:var(--olive)}
       <label class="sl" for="hCut">Muros <input id="hCut" type="range" min="0.3" max="2.6" step="0.1" value="2.6"> <span id="hOut">2,6 m</span></label>
     </div>
   </div>
+  <section id="dis" class="panel" hidden aria-label="Diseños">
+    <header><h2>Diseños de cocina</h2><button id="disX" aria-label="Cerrar">✕&#xFE0E;</button></header>
+    <p class="sub">Cocinas Antalia · opciones incluidas</p>
+    <h3>Mueble</h3><div id="swM" class="sws"></div>
+    <h3>Encimera Silestone</h3><div id="swE" class="sws"></div>
+    <h3>Vista</h3>
+    <div class="row"><button id="vOut" aria-pressed="true">Croquis 3D</button><button id="vIn" aria-pressed="false">Dentro</button>
+      <select id="goRoom" aria-label="Ir a una estancia" disabled></select></div>
+    <div class="row"><button id="bReal" aria-pressed="false">Acabado realista</button></div>
+    <div class="row"><button id="bSnap" class="pri">Hacer foto</button><button id="bAll" class="pri">Fotos de las 9 combinaciones</button></div>
+  </section>
+  <section id="shots" class="panel shots" hidden aria-label="Fotos">
+    <header><h2>Fotos</h2><button id="shotsX" aria-label="Cerrar">✕&#xFE0E;</button></header>
+    <p class="sub">Toca una foto para ampliarla. Para guardarla, usa «Descargar» o mantenla pulsada.</p>
+    <div id="shotGrid"></div>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script src="js/muebles.js"></script>
 <script src="js/viviendas.js"></script>
 <script src="js/app.js"></script>

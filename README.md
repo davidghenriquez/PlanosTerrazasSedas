@@ -21,6 +21,9 @@ Se puede abrir directamente una vivienda con `index.html#p5d`, `#d4` o `#p6a`.
 - Cocina abierta o cerrada (solo en la de 3 dormitorios), con isla y taburetes.
 - Plano original en el suelo o acabados, muebles, etiquetas y altura de muros ajustable.
 - Desplazamiento con botón Mover, flechas o WASD.
+- Panel **Diseños**: las 3 opciones de mueble (Blanco, Roble Nudos Natural, Roble Nudos Tabaco) y las 3 de encimera Silestone (Gris Expo, Motion Grey, Blanco Maple) de Cocinas Antalia, con la encimera subiendo hasta los muebles altos.
+- Vista **Dentro** (a la altura de los ojos, con techo) y **acabado realista** (iluminación de estudio, reflejos y sombras suaves).
+- **Hacer foto** de la vista actual y **fotos de las 9 combinaciones** de cocina. En `fotos/` están las de la cocina abierta del P6 3ºA.
 
 ## Estructura
 

@@ -11,6 +11,44 @@ const M={
   chrome:new THREE.MeshStandardMaterial({color:0xc9ccce,metalness:.8,roughness:.25}),
   edge:new THREE.LineBasicMaterial({color:0x6b6a62,transparent:true,opacity:.45})
 };
+
+/* ---------- Diseños de cocina (opciones de Cocinas Antalia enviadas por la promotora) ---------- */
+function canvasTex(draw,size){const c=document.createElement('canvas');c.width=c.height=size||512;draw(c.getContext('2d'),c.width);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+function rnd(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function woodTex(base,dark,light,seed){return canvasTex((x,S)=>{const r=rnd(seed);x.fillStyle=base;x.fillRect(0,0,S,S);
+  for(let i=0;i<140;i++){const y0=r()*S,a=.04+r()*.12,amp=2+r()*6,f=.004+r()*.01,ph=r()*6;
+    x.strokeStyle=(r()<.6?dark:light);x.globalAlpha=a;x.lineWidth=.6+r()*2.2;
+    for(const off of[0,-S,S]){x.beginPath();for(let X=-8;X<=S+8;X+=8){const Y=y0+off+Math.sin(X*f+ph)*amp;X<0?x.moveTo(X,Y):x.lineTo(X,Y)}x.stroke()}}
+  for(let k=0;k<5;k++){const cx=r()*S,cy=r()*S,rx=5+r()*9;for(let j=7;j>0;j--){x.globalAlpha=.08+.05*(7-j);x.strokeStyle=dark;x.lineWidth=1.2;
+    x.beginPath();x.ellipse(cx,cy,rx*j/3,rx*j/7,0,0,Math.PI*2);x.stroke()}x.globalAlpha=.55;x.fillStyle=dark;x.beginPath();x.ellipse(cx,cy,rx*.5,rx*.28,0,0,7);x.fill()}
+  x.globalAlpha=1})}
+function stoneTex(base,specks,veins,seed){return canvasTex((x,S)=>{const r=rnd(seed);x.fillStyle=base;x.fillRect(0,0,S,S);
+  if(veins){x.filter='blur(3px)';for(let i=0;i<7;i++){x.strokeStyle=veins;x.globalAlpha=.10+r()*.12;x.lineWidth=2+r()*7;x.beginPath();
+    let px=r()*S,py=0;x.moveTo(px,py);while(py<S){px+=(r()-.5)*70;py+=30+r()*40;x.lineTo(px,py)}x.stroke()}x.filter='none'}
+  for(let i=0;i<9000;i++){x.fillStyle=specks[Math.floor(r()*specks.length)];x.globalAlpha=.25+r()*.6;const s=r()<.92?1+r()*1.6:2+r()*3.5;x.fillRect(r()*S,r()*S,s,s)}
+  x.globalAlpha=1})}
+const KM={cab:new THREE.MeshStandardMaterial({color:'#f1efe9',roughness:.5}),top:new THREE.MeshStandardMaterial({color:'#9a9a98',roughness:.32})};
+KM.cab.userData.world=1;KM.top.userData.world=1;
+const DESIGNS={
+  mueble:[
+    {id:'blanco',name:'Blanco',code:'D-3303 / D-2301',swatch:'#f4f3ef',make:()=>({map:null,color:'#f4f3ef',roughness:.45})},
+    {id:'roble',name:'Roble Nudos Natural',code:'D-1302 / D-1301',swatch:'#d6b48a',make:()=>({map:woodTex('#d9b78c','#a47b4e','#ead1ac',11),color:'#ffffff',roughness:.6})},
+    {id:'tabaco',name:'Roble Nudos Tabaco',code:'D-1302 / D-1301',swatch:'#94643b',make:()=>({map:woodTex('#9a6a40','#5e3b1f','#b88558',23),color:'#ffffff',roughness:.6})}],
+  encimera:[
+    {id:'grisexpo',name:'Gris Expo',code:'Silestone',swatch:'#6e6f71',make:()=>({map:stoneTex('#6f7072',['#4c4d4f','#8b8c8e','#5d5e60','#9a9b9c'],null,5),color:'#ffffff',roughness:.3})},
+    {id:'motiongrey',name:'Motion Grey',code:'Silestone',swatch:'#d9d9d6',make:()=>({map:stoneTex('#dcdcd9',['#c4c4c1','#ededea','#b9b9b6'],'#9e9e9b',7),color:'#ffffff',roughness:.28})},
+    {id:'blancomaple',name:'Blanco Maple',code:'Silestone',swatch:'#f1efea',make:()=>({map:stoneTex('#f2f0eb',['#d8d4cc','#c9c4ba','#e4e0d8','#b8b2a6'],null,9),color:'#ffffff',roughness:.28})}]
+};
+const texSize={cab:.9,top:.7},madeTex={};
+function applyDesign(mid,eid){
+  for(const[k,list,id]of[['cab',DESIGNS.mueble,mid],['top',DESIGNS.encimera,eid]]){
+    const d=list.find(o=>o.id===id)||list[0],key=k+d.id;
+    if(!(key in madeTex))madeTex[key]=d.make();
+    const p=madeTex[key],m=KM[k];m.map=p.map;m.color.set(p.color);m.roughness=p.roughness;
+    if(m.map)m.map.repeat.set(1/texSize[k],1/texSize[k]);m.needsUpdate=true}
+}
+
 const MC={};
 function mat(c,o){const k=c+(o?JSON.stringify(o):'');return MC[k]||(MC[k]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8},o||{})))}
 const steel={metalness:.75,roughness:.28},glossy={roughness:.18},stone={roughness:.35};
@@ -18,7 +56,11 @@ const RB=THREE.RoundedBoxGeometry;
 /* Caja por extremos (x1,z1,x2,z2,y1,y2), con esquinas redondeadas opcionales */
 function B(g,x1,z1,x2,z2,y1,y2,c,r,o){
   const w=x2-x1,h=y2-y1,d=z2-z1,rr=Math.min(r||0,w/2-.002,h/2-.002,d/2-.002);
-  const geo=rr>0.004&&RB?new RB(w,h,d,3,rr):new THREE.BoxGeometry(w,h,d);
+  const tex=c.isMaterial&&c.userData.world;
+  const geo=rr>0.004&&RB&&!tex?new RB(w,h,d,3,rr):new THREE.BoxGeometry(w,h,d);
+  if(tex){/* UV en metros para que la veta y el granito no se estiren */
+    const uv=geo.attributes.uv,S=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+    for(let i=0;i<uv.count;i++){const f=S[Math.floor(i/4)];uv.setXY(i,uv.getX(i)*f[0],uv.getY(i)*f[1])}}
   const m=new THREE.Mesh(geo,c.isMaterial?c:mat(c,o));
   m.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);m.castShadow=m.receiveShadow=true;g.add(m);return m;
 }
@@ -112,7 +154,7 @@ function fridgeCol(g){
   B(g,-.65,-.3,.05,.3,0,2.05,'#d0d3d5',.01,steel);
   B(g,-.65,.299,.05,.302,1.18,1.19,'#8f9497');
   B(g,-.06,.3,-.03,.34,1.3,1.9,'#e8eaeb',.008,steel);B(g,-.06,.3,-.03,.34,.5,1.08,'#e8eaeb',.008,steel);
-  B(g,.05,-.3,.65,.3,0,2.15,'#f1efe9',.005);
+  B(g,.05,-.3,.65,.3,0,2.15,KM.cab,.005);
   B(g,.08,.299,.62,.31,.85,1.45,INK,0,glossy);B(g,.1,.31,.6,.33,1.38,1.41,'#cfd3d6',0,steel);
   B(g,.08,.299,.62,.31,1.5,1.85,INK,0,glossy);B(g,.48,.31,.6,.315,1.55,1.8,'#333');
   B(g,.06,.299,.64,.305,.82,.83,'#bdb9b0');B(g,.06,.299,.64,.305,1.88,1.89,'#bdb9b0');
@@ -139,15 +181,15 @@ function sideboard(w){return g=>{B(g,-w/2,-.2,w/2,.2,.15,.75,'#b08a5e',.01);for(
   Cy(g,-w/2+.3,0,.08,.75,1.0,'#d9d3c7',null,.05);Sp(g,-w/2+.3,1.08,0,.12,'#7b9467');B(g,.2,-.1,.55,.05,.75,.8,'#c99a5b')}}
 /* Frente de cocina genérico: largo L, frente hacia +z, fondo 0,6 m; hob y sink = posición x del centro */
 function kitchenRun(L,hob,sink){return g=>{const x0=-L/2,x1=L/2,Z0=-.3,Z1=.3;
-  B(g,x0,Z0+.06,x1,Z1,0,.1,'#4d4a46');B(g,x0,Z0,x1,Z1,.1,.86,'#f1efe9',.005);
+  B(g,x0,Z0+.06,x1,Z1,0,.1,'#4d4a46');B(g,x0,Z0,x1,Z1,.1,.86,KM.cab,.005);
   for(let x=x0+.6;x<x1-.05;x+=.6)B(g,x-.003,Z0-.004,x+.003,Z0,.12,.84,'#b4b0a7');
-  B(g,x0-.02,Z0-.03,x1+.02,Z1+.01,.86,.9,'#3a3835',.004,stone);B(g,x0,Z1-.02,x1,Z1,.9,1.45,'#d8d2c6');
+  B(g,x0-.02,Z0-.03,x1+.02,Z1+.01,.86,.9,KM.top,.004);B(g,x0,Z1-.02,x1,Z1,.9,1.45,KM.top);
   B(g,hob-.3,Z0+.05,hob+.3,Z1-.05,.9,.906,INK,0,glossy);
   for(const[dx,dz,r]of[[-.15,-.12,.07],[.15,-.12,.09],[-.15,.12,.09],[.15,.12,.07]])Cy(g,hob+dx,dz,r,.906,.908,'#3a3a3a',glossy);
   B(g,hob-.32,Z0-.01,hob+.32,Z0,.14,.74,INK,0,glossy);B(g,hob-.27,Z0-.04,hob+.27,Z0-.01,.69,.71,'#cfd3d6',0,steel);
   B(g,sink-.3,-.2,sink+.3,.2,.85,.902,'#c3c7ca',.01,steel);B(g,sink-.25,-.16,sink+.25,.16,.83,.904,'#8e9396',.03,steel);
   Cy(g,sink,.23,.016,.9,1.22,'#cfd3d6',steel);B(g,sink-.015,.04,sink+.015,.24,1.19,1.22,'#cfd3d6',0,steel);
-  for(const[a,b]of[[x0,hob-.33],[hob+.33,x1]])if(b-a>.2){B(g,a,0,b,Z1,1.45,2.15,'#f1efe9',.005);for(let x=a+.6;x<b-.05;x+=.6)B(g,x-.003,-.004,x+.003,0,1.47,2.13,'#b4b0a7')}
+  for(const[a,b]of[[x0,hob-.33],[hob+.33,x1]])if(b-a>.2){B(g,a,0,b,Z1,1.45,2.15,KM.cab,.005);for(let x=a+.6;x<b-.05;x+=.6)B(g,x-.003,-.004,x+.003,0,1.47,2.13,'#b4b0a7')}
   B(g,hob-.32,-.12,hob+.32,Z1,1.5,1.6,'#c3c7ca',.01,steel);B(g,hob-.12,.05,hob+.12,Z1,1.6,2.3,'#c3c7ca',0,steel);
 }}
 function fridge(g){B(g,-.3,-.3,.3,.3,0,2.0,'#d0d3d5',.01,steel);B(g,-.3,.299,.3,.302,1.18,1.19,'#8f9497');
