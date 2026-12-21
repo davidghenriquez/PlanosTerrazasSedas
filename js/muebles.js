@@ -175,7 +175,7 @@ function lSofa(w,d,cl){return g=>{
   B(g,x0+.06,-d/2+.36,x0+.46,-d/2+.48,.53,.86,'#c99a5b',.08);B(g,x1+.12,-d/2+.36,x1+.52,-d/2+.48,.53,.86,'#5f7464',.08);
   B(g,x1+.05,d/2+cl-.75,w/2-.2,d/2+cl-.1,.53,.57,'#d8cdb6',.03);
 }}
-function pendant(x,z,y){return g=>{Cy(g,x,z,.004,y+.18,2.6,DARK);Cy(g,x,z,.2,y,y+.18,mat('#2e2c29',{roughness:.5}),null,.05);
+function pendant(x,z,y){return g=>{Cy(g,x,z,.004,y+.18,2.6,DARK);Cy(g,x,z,.24,y,y+.26,rattanMat(),null,.09);
   Cy(g,x,z,.17,y-.005,y,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}}
 function sideboard(w){return g=>{B(g,-w/2,-.2,w/2,.2,.15,.75,'#b08a5e',.01);for(let i=1;i<3;i++)B(g,-w/2+i*w/3-.003,.198,-w/2+i*w/3+.003,.203,.18,.72,'#8a6c4a');
   for(const sx of[-1,1])for(const sz of[-1,1])Cy(g,sx*(w/2-.06),sz*.14,.018,0,.15,DARK);
@@ -297,3 +297,43 @@ function entornoP6(){
   for(let z=-50;z<90;z+=8){EB(g,21.8,z-.12,22.2,z+.12,G,G+3,EM.wood);const c=new THREE.Mesh(new THREE.SphereGeometry(2.4,10,8),EM.hedge);c.position.set(22,G+4.6,z);g.add(c)}
   return{g,up};
 }
+
+/* ---------- Decoración tomada de las imágenes de diseño (cuadros, ratán, cortinas, luces) ---------- */
+const DECO={};
+function decoTex(n,rx,ry){const k=n+(rx||1)+(ry||1);if(!DECO[k]){const t=new THREE.TextureLoader().load('img/deco/'+n+'.jpg');t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
+  if(rx){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry||1)}DECO[k]=t}return DECO[k]}
+const RAT=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.9,side:THREE.DoubleSide});
+function rattanMat(){if(!RAT.map){RAT.map=decoTex('ratan',3,1);RAT.needsUpdate=true}return RAT}
+const glowMat=new THREE.MeshStandardMaterial({color:'#fff1cf',emissive:'#ffd98a',emissiveIntensity:1.2});
+/* Cuadro enmarcado en roble: frente hacia +z, apoyado en la pared en z=0, centro a altura yc */
+function frameArt(w,h,img,yc){return g=>{const y0=yc-h/2;
+  B(g,-w/2,0,w/2,.035,y0,y0+h,'#c9a77c');
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(w-.05,h-.05),new THREE.MeshStandardMaterial({map:decoTex(img),roughness:.85}));p.position.set(0,yc,.036);g.add(p)}}
+/* Cortina de lino recogida: ancho w, ondulada, del techo al suelo */
+function curtain(w,h){return g=>{const geo=new THREE.PlaneGeometry(w,h,Math.max(8,Math.round(w*30)),1);const pos=geo.attributes.position;
+  for(let i=0;i<pos.count;i++)pos.setZ(i,Math.sin(pos.getX(i)*26)*.035);geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:'#efe8dc',roughness:.95,transparent:true,opacity:.88,side:THREE.DoubleSide}));
+  m.position.set(0,h/2+.02,.06);m.castShadow=true;g.add(m);B(g,-w/2-.05,.02,w/2+.05,.05,h+.03,h+.06,'#4b4f53')}}
+/* Taburete alto de roble con respaldo bajo */
+function woodStool(g){const W='#c9a275';
+  for(const[x,z]of[[-.17,-.17],[.17,-.17],[-.17,.17],[.17,.17]]){const l=B(g,x-.018,z-.018,x+.018,z+.018,0,.72,W);l.rotation.x=z*.12;l.rotation.z=-x*.12}
+  B(g,-.2,-.2,.2,.2,.24,.26,W);B(g,-.21,-.21,.21,.21,.72,.76,W,.02);B(g,-.2,-.22,.2,-.19,.86,1.0,W,.015);
+  B(g,-.02,-.22,.02,-.19,.76,.86,W);B(g,-.17,-.22,-.13,-.19,.76,.86,W);B(g,.13,-.22,.17,-.19,.76,.86,W)}
+/* Silla de comedor tapizada en lino beige */
+function uphChair(g){const W='#c9a275',F='#d9ccb6';
+  for(const sx of[-1,1])for(const sz of[-1,1])B(g,sx*.18-.017,sz*.18-.017,sx*.18+.017,sz*.18+.017,0,.44,W);
+  B(g,-.22,-.22,.22,.21,.43,.5,F,.03);B(g,-.21,-.25,.21,-.17,.5,.92,F,.04)}
+/* Farolillo con vela */
+function lantern(g){B(g,-.11,-.11,.11,.11,0,.02,'#3a3631');for(const[x,z]of[[-.1,-.1],[.1,-.1],[-.1,.1],[.1,.1]])B(g,x-.01,z-.01,x+.01,z+.01,0,.38,'#3a3631');
+  B(g,-.11,-.11,.11,.11,.36,.4,'#3a3631');const t=new THREE.Mesh(new THREE.TorusGeometry(.06,.008,6,16),mat('#3a3631'));t.position.y=.45;g.add(t);
+  B(g,-.1,-.1,.1,.1,.02,.36,M.glass);Cy(g,0,0,.04,.02,.13,'#f5efe2');Sp(g,0,.15,0,.015,'#ffd98a').material=glowMat}
+/* Guirnalda de luces entre dos puntos, con caída */
+function stringLights(a,b,sag){return g=>{const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[2]-a[2])/.28));const pts=[];
+  for(let i=0;i<=n;i++){const t=i/n,p=new THREE.Vector3(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-Math.sin(Math.PI*t)*sag,a[2]+(b[2]-a[2])*t);pts.push(p);
+    const s=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),glowMat);s.position.copy(p).y-=.04;g.add(s)}
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#222'})))}}
+/* Estante flotante con libros */
+function floatShelf(w){return g=>{B(g,-w/2,0,w/2,.22,1.48,1.52,'#c9a77c');const c=['#d8cdb6','#8e938a','#c99a5b','#efe8dc','#5f7464'];
+  for(let i=0;i<7;i++){const x=-w/2+.05+i*.035;B(g,x,.04,x+.03,.2,1.52,1.52+.18+(i%3)*.02,c[i%5])}
+  Cy(g,w/2-.15,.11,.06,1.52,1.62,'#e8e2d6',null,.05);Sp(g,w/2-.15,1.68,.11,.08,'#6c8d57');
+  for(const[dx,dy]of[[.05,-.04],[.09,-.1],[.11,-.17]])Sp(g,w/2-.15+dx,1.6+dy,.2,.03,'#6c8d57')}}

@@ -56,7 +56,7 @@ put(fg,coffee(.8,.5),6.0,1.45);
 put(fg,tvUnit(1.8),6.5,.48);
 put(fg,slatDivider(2.15,2.4),6.525,2.79);
 put(fg,dining(.9,1.65),3.45,1.65);
-for(const z of[1.1,1.65,2.2]){put(fg,chair(WOOD,'#ece6da'),2.72,z,Math.PI/2);put(fg,chair(WOOD,'#ece6da'),4.18,z,-Math.PI/2)}
+for(const z of[1.1,1.65,2.2]){put(fg,uphChair,2.72,z,Math.PI/2);put(fg,uphChair,4.18,z,-Math.PI/2)}
 put(fg,pendant(3.45,1.65,1.75),0,0);
 put(fg,floorLamp,5.25,.45);
 put(fg,plant(1.3),2.65,3.45);
@@ -92,9 +92,9 @@ variant('a',g=>{
   B(g,3.25,4.08,6.33,4.4,0,.1,'#4d4a46');B(g,3.25,4.04,6.33,4.4,.1,.9,KM.cab,.005);
   for(let x=3.85;x<6.3;x+=.6)B(g,x-.003,4.396,x+.003,4.4,.12,.88,'#b4b0a7');
   B(g,3.2,3.72,6.35,4.4,.9,.95,KM.top,.006);
-  for(const x of[3.6,4.3,5.0])put(g,stool,x,3.42);
+  for(const x of[3.6,4.3,5.0])put(g,woodStool,x,3.42);
   for(const x of[3.9,4.8,5.7]){Cy(g,x,4.06,.004,1.85,2.6,DARK);
-    Cy(g,x,4.06,.13,1.6,1.85,mat('#c8a26b',{roughness:.95}),null,.07);Cy(g,x,4.06,.11,1.675,1.68,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}
+    Cy(g,x,4.06,.13,1.6,1.85,rattanMat(),null,.07);Cy(g,x,4.06,.11,1.675,1.68,mat('#fff4d6',{emissive:'#ffe4a8',emissiveIntensity:.8}))}
   B(g,3.5,3.9,3.9,4.2,.95,.97,'#e8e2d6',.01);Sp(g,4.95,1.0,4.15,.05,'#d9a441');
 });
 
@@ -119,6 +119,23 @@ put(fg,vanity(.8),8.05,3.75,Math.PI/2);
 put(fg,bathtub(1.75,.7),8.7,4.95);
 
 /* Terraza y tendedero */
+/* Decoración inspirada en las imágenes de diseño: cuadros, cortinas de lino, luces y detalles */
+put(fg,frameArt(.8,1.1,'arte-comedor',1.5),3.45,.25);
+put(fg,frameArt(.7,.95,'arte-dormitorio',1.45),7.6,1.75,-Math.PI/2);
+for(const z of[.55,3.35])put(fg,curtain(.5,2.5),2.3,z,Math.PI/2);
+for(const z of[.42,2.6])put(fg,curtain(.42,2.5),14.85,z,-Math.PI/2);
+for(const z of[3.17,5.22])put(fg,curtain(.36,2.5),14.46,z,-Math.PI/2);
+for(const z of[5.74,7.5])put(fg,curtain(.36,2.5),14.46,z,-Math.PI/2);
+put(fg,frameArt(.5,.7,'arte-dormitorio',1.5),12.92,.25);put(fg,frameArt(.5,.7,'arte-lamina',1.5),13.68,.25);
+put(fg,g=>{B(g,-.26,-.02,.26,.02,0,1.75,'#c9a77c');B(g,-.23,.02,.23,.026,.05,1.7,'#d6e4ea',0,{metalness:.9,roughness:.06})},9.82,1.55,Math.PI/2);
+put(fg,floatShelf(.9),12.65,2.95);put(fg,frameArt(.45,.65,'arte-lamina',1.35),11.6,2.95);
+put(fg,frameArt(.45,.8,'arte-hoja',1.45),12.65,7.85,Math.PI);
+B(fg,2.35,5.98,6.3,6.02,1.43,1.45,glowMat);
+for(const[x,c]of[[3.95,'#6c8d57'],[4.15,'#5f7d4b']]){Cy(fg,x,6.12,.055,.9,1.0,'#e8e2d6',null,.045);Sp(fg,x,1.06,6.12,.07,c)}
+variant('a',g=>B(g,5.45,3.86,5.9,4.14,.95,.968,'#c9a275',.005));
+put(fg,stringLights([.12,1.9,.25],[.12,1.9,5.25],.14),0,0);
+put(fg,lantern,1.82,5.05);put(fg,lantern,.32,4.75);
+for(const[x,z]of[[1.3,2.45],[1.45,2.8],[1.28,2.9]])Cy(fg,x,z,.035,.4,.49,'#e9e3d8');
 /* Terraza: sofá de exterior de dos plazas y dos sillones enfrentados en herradura, con mesa baja */
 put(fg,outSofa(1.5,.8,2),.5,2.65,Math.PI/2);
 put(fg,outSofa(.75,.75,1),1.3,1.42);put(fg,outSofa(.75,.75,1),1.3,3.88,Math.PI);
@@ -205,7 +222,7 @@ p5d:{
     put(fg,coffee(.7,.7),8.58,2.4);
     put(fg,plant(1.2),10.15,3.75);
     put(fg,dining(.8,1.7),5.31,3.13);
-    for(const z of[2.6,3.13,3.66]){put(fg,chair(WOOD,'#ece6da'),4.7,z,Math.PI/2);put(fg,chair(WOOD,'#ece6da'),5.92,z,-Math.PI/2)}
+    for(const z of[2.6,3.13,3.66]){put(fg,uphChair,4.7,z,Math.PI/2);put(fg,uphChair,5.92,z,-Math.PI/2)}
     put(fg,pendant(5.31,3.13,1.75),0,0);
     put(fg,bed(.9,1.85,'#b9c6d1','#c9ad86'),6.08,5.16);put(fg,bed(.9,1.85,'#d8b8a2','#c9ad86'),7.65,5.16);
     put(fg,nightstand,6.87,4.4);
@@ -304,7 +321,7 @@ d4:{
     put(fg,kitchenRun(2.5,-.5,.55),2.11,4.72,Math.PI);
     put(fg,fridgeCol,.52,3.82,Math.PI/2);
     put(fg,dining(1.7,.95),5.55,3.42);
-    for(const x of[5.0,5.55,6.1]){put(fg,chair(WOOD,'#ece6da'),x,2.72);put(fg,chair(WOOD,'#ece6da'),x,4.12,Math.PI)}
+    for(const x of[5.0,5.55,6.1]){put(fg,uphChair,x,2.72);put(fg,uphChair,x,4.12,Math.PI)}
     put(fg,pendant(5.55,3.42,1.75),0,0);
     put(fg,tvUnit(2.4),8.6,2.28);
     put(fg,rug(2.4,2.0,'#d9cfbd'),8.9,4.6);
