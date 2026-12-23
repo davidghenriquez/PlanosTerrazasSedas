@@ -11,6 +11,7 @@ Abre `index.html` desde un servidor web (por ejemplo, GitHub Pages o `python3 -m
 | `p6a` | 3 dormitorios · Portal 6, 3ºA | Plano comercial P6 plantas 1-4 piso A (escala gráfica) |
 | `p5d` | 2 dormitorios · Portal 5, piso D (plantas 1-4) | Plano P5-1-4-D de la web de la promoción (escala gráfica) |
 | `p5a` | 2 dormitorios ático · Portal 5, 5ºA | Plano P5 planta 5 piso A (escala gráfica); terraza de 67,24 m² tomada de la miniatura del plano |
+| `bajob` | 2 dormitorios bajo con jardín · Bajo B | Foto del plano impreso, corregida de perspectiva; escala sacada de las superficies de las estancias (sin escala gráfica) |
 | `d4` | 4 dormitorios | Miniatura del dossier comercial, sin escala: aproximado |
 
 Se puede abrir directamente una vivienda con `index.html#p5d`, `#d4` o `#p6a`.

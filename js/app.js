@@ -123,6 +123,10 @@ function load(key){
   for(const[x1,z1,x2,z2,c]of U.floors){
     const wood=c==='#cdb894',kit=c==='#d9d9d4',geo=new THREE.PlaneGeometry(x2-x1,z2-z1);let mt;
     if(wood||kit)mt=wood?FM.wood:FM.kit;
+    else if(c==='grass'){if(!window.__grass){const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');x.fillStyle='#6f8f4e';x.fillRect(0,0,S,S);
+      for(let i=0;i<5000;i++){x.fillStyle=['#5f7f40','#7fa05a','#86a762','#678a47'][i%4];x.fillRect(Math.random()*S,Math.random()*S,1.5,3)}
+      const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;window.__grass=t}
+      const ft=window.__grass.clone();ft.needsUpdate=true;ft.repeat.set((x2-x1)/1.5,(z2-z1)/1.5);mt=new THREE.MeshStandardMaterial({map:ft,roughness:1})}
     else{const ft=floorTile(c).clone();ft.needsUpdate=true;ft.repeat.set((x2-x1)/.9,(z2-z1)/.9);mt=new THREE.MeshStandardMaterial({map:ft,roughness:.4})}
     const m=new THREE.Mesh(geo,mt);
     m.rotation.x=-Math.PI/2;m.position.set((x1+x2)/2,kit?0.005:0.004,(z1+z2)/2);m.receiveShadow=true;fl.add(m);
