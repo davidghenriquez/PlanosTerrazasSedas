@@ -754,8 +754,9 @@ p5be:{
   views:{terr:[[1.2,1.6,4.6],[6.5,1.0,4.0]],salon:[[8.6,1.6,3.0],[4.8,0.9,4.6]],kitchenOpen:[[5.5,1.6,2.9],[5.5,0.9,0.7]]},
   furn(fg){
     /* Cocina en línea en la pared del fondo y columna de frigorífico y horno junto al vestíbulo */
-    put(fg,kitchenRun(2.4,.5,-.6),5.5,.9,Math.PI);
-    put(fg,fridge,6.7,2.1,-Math.PI/2);put(fg,fridgeCol,6.7,1.45,-Math.PI/2);
+    put(fg,kitchenRun(2.68,.61,-.47),5.64,.9,Math.PI);
+    /* columna con horno arriba (H) y frigorífico debajo (F), mirando al salón */
+    put(fg,fridgeCol,6.68,1.76,-Math.PI/2).scale.x=-1;
     /* Comedor junto a la ventana del patio y zona de estar */
     put(fg,dining(.8,1.8),5.3,4.55);
     for(const z of[3.95,4.55,5.15]){put(fg,uphChair,4.72,z,Math.PI/2);put(fg,uphChair,5.88,z,-Math.PI/2)}
